@@ -2,11 +2,17 @@ name: Radar semanal
 
 on:
   schedule:
-    - cron: "0 6 * * 5"   # viernes 06:00 UTC = 07:00 (invierno) u 08:00 (verano) en España peninsular
-  workflow_dispatch:       # permite lanzarlo a mano desde la pestaña Actions
+    - cron: "0 6 * * 5"
+  workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
 
 jobs:
   radar:
@@ -37,3 +43,23 @@ jobs:
           git diff --cached --quiet || git commit -m "Radar $(date +%G-W%V)"
           git push
 
+  deploy:
+    needs: radar
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
