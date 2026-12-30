@@ -57,6 +57,11 @@ feeds:
   - {name: "Lenny's Newsletter", url: "https://www.lennysnewsletter.com/feed", platform: "Substack", authority: 0.7}
   - {name: "Smashing Magazine", url: "https://www.smashingmagazine.com/feed/", platform: "Web", authority: 0.7}
   - {name: "Nielsen Norman Group", url: "https://www.nngroup.com/feed/rss/", platform: "Web", authority: 0.9}
+  - {name: "90% Confident (April Yang)", url: "https://aprilyyy.substack.com/feed", platform: "Substack", authority: 0.7}
+  - {name: "Innovation & Strategy Lab (Barbara Poblocka)", url: "https://innovationstrategylab.substack.com/feed", platform: "Substack", authority: 0.7}
+  - {name: "UX + AI (Ileana)", url: "https://ileanamarcut.substack.com/feed", platform: "Substack", authority: 0.6}
+  - {name: "Agentic UX & Conversation Design (Dr. Carmen Martinez)", url: "https://drcarmenmartinez.substack.com/feed", platform: "Substack", authority: 0.7}
+  - {name: "Design Better", url: "https://designbetter.co/feed", platform: "Substack", authority: 0.6}
   # Añade aquí tus Substacks favoritos, por ejemplo:
   # - {name: "Nombre de la newsletter", url: "https://nombre.substack.com/feed", platform: "Substack", authority: 0.7}
 
