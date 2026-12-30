@@ -1,0 +1,136 @@
+# Configuración del radar. Edita este archivo directamente en GitHub (icono del lápiz).
+# No hace falta tocar el código.
+
+lookback_days: 10        # solo se consideran artículos de los últimos N días
+max_per_week: 25         # cuántos artículos se conservan cada semana
+min_relevance: 5         # relevancia mínima (0 a 10) para entrar en el panel
+max_candidates: 120      # tope de artículos que se envían a puntuar (controla el coste)
+model: claude-haiku-5-5  # modelo que puntúa y resume; puedes cambiarlo por otro de Claude
+
+# Cómo se combina la puntuación final (suman 1.0)
+weights:
+  relevance: 0.45   # encaje con tus temas (lo juzga la IA)
+  authority: 0.20   # peso de la fuente (campo "authority" de cada feed)
+  eco: 0.20         # tracción en Hacker News (puntos y comentarios)
+  novelty: 0.15     # enfoque o término poco visto en semanas anteriores
+
+# Filtro barato previo: el artículo debe contener alguna de estas expresiones
+keywords:
+  - 'user research'
+  - 'ux research'
+  - 'researchops'
+  - 'research ops'
+  - 'usability'
+  - 'interview'
+  - 'synthetic (user|participant|research)'
+  - 'persona'
+  - 'discovery'
+  - 'democrati[sz]'
+  - '\bagent(s|ic)?\b'
+  - '\bllm\b'
+  - '\bai\b'
+
+# Vocabulario orientativo para detectar tendencias (la IA lo usa si encaja)
+concept_hints:
+  - synthetic users
+  - ai-moderated interviews
+  - research democratization
+  - researchops
+  - ai-assisted analysis
+  - agentic research
+  - ai personas
+  - continuous discovery
+  - research repositories
+  - ai agents in product design
+  - design engineers
+  - mcp and skills for research
+
+# Fuentes. authority va de 0 a 1 (1 = confías mucho).
+# Medium: https://medium.com/feed/tag/<etiqueta>  o  https://medium.com/feed/<publicacion>
+# Substack: https://<nombre>.substack.com/feed
+feeds:
+  - {name: "UX Collective", url: "https://uxdesign.cc/feed", platform: "Medium", authority: 0.8}
+  - {name: "Medium · ux-research", url: "https://medium.com/feed/tag/ux-research", platform: "Medium", authority: 0.5}
+  - {name: "Medium · user-research", url: "https://medium.com/feed/tag/user-research", platform: "Medium", authority: 0.5}
+  - {name: "Medium · synthetic-users", url: "https://medium.com/feed/tag/synthetic-users", platform: "Medium", authority: 0.5}
+  - {name: "Medium · ai-design", url: "https://medium.com/feed/tag/ai-design", platform: "Medium", authority: 0.5}
+  - {name: "Lenny's Newsletter", url: "https://www.lennysnewsletter.com/feed", platform: "Substack", authority: 0.7}
+  - {name: "Smashing Magazine", url: "https://www.smashingmagazine.com/feed/", platform: "Web", authority: 0.7}
+  - {name: "Nielsen Norman Group", url: "https://www.nngroup.com/feed/rss/", platform: "Web", authority: 0.9}
+  # Añade aquí tus Substacks favoritos, por ejemplo:
+  # - {name: "Nombre de la newsletter", url: "https://nombre.substack.com/feed", platform: "Substack", authority: 0.7}
+
+# ---------------------------------------------------------------------------
+# MODO SIN IA (se usa solo si no hay ANTHROPIC_API_KEY). Reglas simples y gratuitas.
+# Cada tema se activa si el artículo contiene alguna de estas expresiones.
+topic_keywords:
+  sim:
+    - 'synthetic (user|participant|research|persona)'
+    - 'digital twin'
+    - 'simulat(e|ed|ion)'
+    - 'ai persona'
+    - 'llm.{0,20}(participant|user)'
+  asist:
+    - 'ai[- ]moderat'
+    - 'ai[- ]assisted'
+    - 'ai[- ]powered research'
+    - 'interview'
+    - 'transcri'
+    - 'synthesis'
+    - 'thematic analysis'
+  dis:
+    - 'design(er)?s?.{0,25}\bai\b'
+    - '\bai\b.{0,25}design'
+    - 'agentic'
+    - 'design system'
+    - 'design engineer'
+    - 'vibe cod'
+    - 'prototyp'
+  ops:
+    - 'researchops'
+    - 'research ops'
+    - 'democrati[sz]'
+    - 'research repositor'
+    - 'insight(s)? (repository|management)'
+    - 'scal(e|ing) research'
+  met:
+    - '\bskills?\b'
+    - '\bmcp\b'
+    - 'claude'
+    - 'workflow'
+    - 'continuous discovery'
+    - 'method(ology|s)?\b'
+    - 'framework'
+
+# Conceptos que se cuentan para las tendencias en modo sin IA
+concept_patterns:
+  synthetic users: 'synthetic (user|participant|research)'
+  ai-moderated interviews: 'ai[- ]moderat'
+  research democratization: 'democrati[sz]'
+  researchops: 'research ?ops'
+  ai-assisted analysis: 'ai[- ](assisted|powered).{0,20}(analysis|synthesis)|thematic analysis'
+  agentic research: 'agentic'
+  ai personas: 'ai persona|digital twin'
+  continuous discovery: 'continuous discovery'
+  research repositories: 'research repositor|insight(s)? repositor'
+  design engineers: 'design engineer'
+  mcp and skills for research: '\bmcp\b|\bskills?\b'
+
+# Competencias de metodología con IA (modo sin IA). La taxonomía está en docs/competencies.json.
+# Un artículo se etiqueta con las (hasta 3) competencias cuyas expresiones aparezcan más veces.
+comp_keywords:
+  a1: 'limitation|benefits? and (risks|limitations)|pros and cons|can ai (replace|do)|hype'
+  a2: 'across the (research )?(process|workflow)|end[- ]to[- ]end|research workflow'
+  a3: 'rigou?r|methodolog|validity|reliab|trustworth'
+  a4: 'speed|faster|trade-?off|quality'
+  a5: 'overpromis|snake oil|too good to be true|without the users|replace (researchers|participants)'
+  b1: 'research plan|study design|plan(ning)? (a )?(study|research)|research questions|hypothes'
+  b2: 'screener|discussion guide|interview guide|survey (design|questions)|questionnaire|leading question'
+  b3: 'recruit|participant (fraud|panel)|incentive|scheduling|outreach|\bbots?\b|imposter'
+  c1: 'thematic analysis|synthesis|affinity|thought partner|qualitative analysis|coding'
+  c2: 'at scale|large (volume|dataset)|thousands of|open[- ]ended|transcripts'
+  c3: 'hallucinat|\bbias|accuracy|validate|verify|inter-?rater|kappa'
+  c4: 'privacy|gdpr|\bpii\b|consent|data protection|confidential|anonymi[sz]'
+  d1: 'actionable|recommendations?|so what|storytelling|key takeaways'
+  d2: 'visuali[sz]|dashboard|chart|reporting|slides|deck'
+  d3: 'stakeholders?|executive|audience|buy-in|persuad'
