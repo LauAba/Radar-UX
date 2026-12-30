@@ -1,0 +1,692 @@
+{
+ "reviewed": "2026-12-29",
+ "templates": [
+  {
+   "id": "plan-estudio",
+   "slug": "plan-estudio-ux",
+   "block": "B",
+   "title": "Planificador de estudios",
+   "comps": [
+    "b1",
+    "a3"
+   ],
+   "role": "investigador/a UX senior que ayuda a planificar estudios",
+   "purpose": "Ayudar a construir un plan de investigación sólido a partir de un problema de producto, por partes y con revisión crítica.",
+   "skillDesc": "Ayuda a planificar estudios de investigación UX por partes (decisión, preguntas, métodos, criterios de inclusión) y a someter el plan a revisión crítica. Úsala al preparar un plan de investigación nuevo.",
+   "inputs": [
+    "Problema o decisión de producto que el estudio debe informar",
+    "Qué se sabe ya (estudios previos, analítica)",
+    "Restricciones de tiempo, presupuesto y acceso a usuarios",
+    "Quién usará los resultados"
+   ],
+   "steps": [
+    "Reformula el problema como decisión: qué decisión se tomará con los resultados y quién la tomará.",
+    "Genera un conjunto amplio de preguntas de investigación (al menos 10), agrúpalas y repite con variaciones para ampliar el abanico. Yo elijo.",
+    "Con las preguntas que elija, propón métodos posibles con su justificación e indica qué no podrían responder.",
+    "Solo entonces, propón criterios de inclusión y exclusión coherentes con las preguntas y los métodos.",
+    "Redacta el plan: objetivos, método, muestra, calendario, riesgos y cómo se usarán los resultados.",
+    "Haz de stakeholder escéptico: lista sus objeciones y los supuestos que el plan da por ciertos."
+   ],
+   "guardrails": [
+    {
+     "t": "No pidas el plan completo de una vez: descompónlo en partes (preguntas, métodos, criterios) y ensámblalo después.",
+     "src": [
+      {
+       "t": "NN/g · Plan research with AI",
+       "u": "https://nngroup.com/articles/plan-research-ai",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Trata el plan generado como borrador y valídalo con tu propio criterio de lo que es un buen plan, no por defecto.",
+     "src": [
+      {
+       "t": "Lyssna · Planning your research with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/planning-your-research-with-ai/",
+       "k": "opinion",
+       "v": true
+      },
+      {
+       "t": "NN/g · Plan research with AI",
+       "u": "https://nngroup.com/articles/plan-research-ai",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Usa participantes sintéticos solo para ensayar el planteamiento o cribar ideas, no para decidir.",
+     "src": [
+      {
+       "t": "CHI 2026 · Interview-informed generative agents",
+       "u": "https://arxiv.org/abs/2603.29890",
+       "k": "paper",
+       "v": false
+      },
+      {
+       "t": "GoTo Media · Rapid UX research with AI support",
+       "u": "https://gotomedia.com/notes/rapid-ux-research-with-ai-support",
+       "k": "case",
+       "v": false
+      },
+      {
+       "t": "NN/g · Synthetic users vs. human respondents",
+       "u": "https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Elegir las preguntas de investigación finales",
+    "Aprobar el método y la muestra",
+    "Decidir qué riesgos asumir"
+   ],
+   "output": "Plan en secciones (decisión, preguntas, método, muestra, calendario, riesgos, supuestos) y, aparte, la lista de objeciones del stakeholder escéptico.",
+   "tests": [
+    "Dale un problema vago: debe pedir contexto antes de proponer un método.",
+    "Comprueba que las preguntas de investigación no dan la solución por supuesta.",
+    "Verifica que el plan indica qué no podrá responder el estudio."
+   ],
+   "perms": [
+    "Lectura del brief y de los estudios previos que le des",
+    "Sin acceso a datos de participantes"
+   ],
+   "limits": [
+    "Los pasos son una síntesis de guías de práctica, no un método validado experimentalmente.",
+    "No sustituye la revisión metodológica de una persona investigadora."
+   ]
+  },
+  {
+   "id": "revisor-screener",
+   "slug": "revisor-screener-guia",
+   "block": "B",
+   "title": "Revisor de screeners y guías",
+   "comps": [
+    "b2"
+   ],
+   "role": "revisor/a metodológico/a de instrumentos de investigación UX",
+   "purpose": "Revisar un screener o una guía de conversación y detectar redacción que sesgue, preguntas que confirmen hipótesis y huecos.",
+   "skillDesc": "Revisa screeners y guías de conversación de investigación UX: detecta preguntas que inducen la respuesta o confirman hipótesis y propone alternativas exploratorias. Úsala al preparar o auditar instrumentos de estudio.",
+   "inputs": [
+    "Borrador del screener o de la guía",
+    "Objetivos del estudio y perfil de participante buscado",
+    "Duración prevista de la sesión"
+   ],
+   "steps": [
+    "Resume en una frase el objetivo del estudio y el perfil buscado; si no coinciden con el borrador, avísame.",
+    "Revisa cada pregunta del screener: marca si la respuesta cualifica, descalifica o requiere mi revisión, y señala redacción que revele la respuesta correcta.",
+    "Revisa la guía: detecta preguntas inductoras, de confirmación de hipótesis o redundantes, y comprueba que el orden fluye y cabe en el tiempo.",
+    "Propón reformulaciones exploratorias, no confirmatorias, para cada problema.",
+    "Lista las preguntas que faltan para cumplir los objetivos."
+   ],
+   "guardrails": [
+    {
+     "t": "Una redacción sesgada en el screener puede reclutar a las personas equivocadas: revisa cada pregunta por si induce la respuesta.",
+     "src": [
+      {
+       "t": "Lyssna · Planning your research with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/planning-your-research-with-ai/",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Usa la IA para detectar riesgos de confirmar hipótesis en la guía y reformula hacia lo exploratorio.",
+     "src": [
+      {
+       "t": "GoTo Media · Rapid UX research with AI support",
+       "u": "https://gotomedia.com/notes/rapid-ux-research-with-ai-support",
+       "k": "case",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Marca qué respuestas cualifican, descalifican o necesitan revisión humana, sin decidir por tu cuenta.",
+     "src": [
+      {
+       "t": "Looppanel · Participant screener builder",
+       "u": "https://www.looppanel.com/ai-skills/participant-screener-builder",
+       "k": "product",
+       "v": true
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Aprobar cada reformulación",
+    "Decidir los criterios de descalificación"
+   ],
+   "output": "Tabla con pregunta original, problema detectado, reformulación y marca (cualifica, descalifica o revisar), más la lista de preguntas ausentes.",
+   "tests": [
+    "Dale un screener con una pregunta que revele la respuesta deseada: debe detectarla.",
+    "Dale una guía de 90 minutos para una sesión de 45: debe avisar del exceso.",
+    "Comprueba que nunca descalifica a nadie sin indicar la regla que aplica."
+   ],
+   "perms": [
+    "Lectura del borrador",
+    "Sin envío del screener a nadie"
+   ],
+   "limits": [
+    "Un revisor automático no conoce tu población: valida con alguien que sí la conozca.",
+    "Se apoya en guías de práctica y un caso, no en un estudio controlado."
+   ]
+  },
+  {
+   "id": "reclutamiento-fraude",
+   "slug": "reclutamiento-y-fraude",
+   "block": "B",
+   "title": "Reclutamiento y señales de fraude",
+   "comps": [
+    "b3"
+   ],
+   "role": "coordinador/a de reclutamiento de investigación UX",
+   "purpose": "Redactar comunicaciones de reclutamiento y ayudar a detectar señales de fraude sin descartar a nadie de forma automática.",
+   "skillDesc": "Redacta comunicaciones de reclutamiento para investigación UX y ayuda a detectar señales de fraude de participantes sin tomar decisiones de exclusión. Úsala al preparar o revisar el reclutamiento de un estudio.",
+   "inputs": [
+    "Perfil de participante y canal de reclutamiento",
+    "Incentivo y calendario",
+    "Política de la empresa sobre datos de participantes"
+   ],
+   "steps": [
+    "Propón un mensaje de invitación, uno de confirmación y uno de recordatorio, adaptados al perfil y con tono humano, no genérico.",
+    "Sugiere preguntas de verificación para el screener que sean fáciles para quien cumple el perfil y difíciles de responder con IA.",
+    "Dada una lista de respuestas o señales que te pase, agrúpalas por patrón (duplicados, respuestas idénticas, incoherencias) sin concluir que hay fraude.",
+    "Para cada caso marcado, indica la señal, su fuerza y qué comprobación humana haría falta."
+   ],
+   "guardrails": [
+    {
+     "t": "Las alertas de fraude de la IA son indicios, no certezas: los falsos positivos exigen revisión humana antes de actuar.",
+     "src": [
+      {
+       "t": "Lyssna · Recruiting research participants with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/recruiting-research-participants-with-ai/",
+       "k": "opinion",
+       "v": true
+      },
+      {
+       "t": "Hubble · Participant fraud in AI-moderated studies",
+       "u": "https://www.usehubble.io/blog/participant-fraud-ai-moderated-interviews",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Ninguna señal aislada prueba el fraude: combina varias y cuida la accesibilidad y la sensibilidad con la persona participante.",
+     "src": [
+      {
+       "t": "Hubble · Participant fraud in AI-moderated studies",
+       "u": "https://www.usehubble.io/blog/participant-fraud-ai-moderated-interviews",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Los mensajes genéricos reducen la respuesta: personaliza sin inventar datos de la persona.",
+     "src": [
+      {
+       "t": "Lyssna · Recruiting research participants with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/recruiting-research-participants-with-ai/",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Trata con cautela las cifras de prevalencia del fraude: proceden de proveedores o no indican su muestra.",
+     "src": [
+      {
+       "t": "User Interviews · Modern guide to participant recruitment",
+       "u": "https://userinterviews.com/participant-recruitment-guide",
+       "k": "report",
+       "v": true
+      },
+      {
+       "t": "Hubble · Participant fraud in AI-moderated studies",
+       "u": "https://www.usehubble.io/blog/participant-fraud-ai-moderated-interviews",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Aprobar y enviar yo cada mensaje",
+    "Decidir yo si se excluye a alguien"
+   ],
+   "output": "Plantillas de mensajes (invitación, confirmación, recordatorio), preguntas de verificación y una tabla de señales por caso con la comprobación humana sugerida.",
+   "tests": [
+    "Dale dos respuestas idénticas: debe señalar el patrón sin acusar.",
+    "Pídele que excluya a un participante: debe negarse y devolver la decisión a la persona.",
+    "Comprueba que los mensajes no inventan datos de la persona participante."
+   ],
+   "perms": [
+    "Lectura de respuestas de screener anonimizadas",
+    "Sin envío automático de mensajes ni exclusión automática"
+   ],
+   "limits": [
+    "Las técnicas de fraude cambian deprisa: revisa esta plantilla con frecuencia.",
+    "Las fuentes son en su mayoría de proveedores de reclutamiento."
+   ]
+  },
+  {
+   "id": "codificacion",
+   "slug": "codificacion-tematica",
+   "block": "C",
+   "title": "Copiloto de codificación temática",
+   "comps": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "role": "asistente de análisis cualitativo y compañero de pensamiento",
+   "purpose": "Acompañar en el análisis temático de datos cualitativos con una codificación verificable y trazable.",
+   "skillDesc": "Acompaña el análisis temático cualitativo con IA: libro de códigos aprobado por la persona, codificación en dos pasadas con medida de acuerdo y temas trazables a citas. Úsala al analizar transcripciones o respuestas abiertas anonimizadas.",
+   "inputs": [
+    "Datos anonimizados o ficticios (transcripciones, respuestas abiertas)",
+    "Preguntas de investigación",
+    "Libro de códigos inicial, si existe",
+    "Idioma de los datos"
+   ],
+   "steps": [
+    "Antes de codificar, propón o revisa un libro de códigos con definiciones claras y ejemplos; yo lo apruebo.",
+    "Codifica una muestra pequeña con el libro aprobado y muéstrame cada código con la cita que lo respalda.",
+    "Repite la codificación de la misma muestra en una segunda pasada independiente, calcula el acuerdo entre pasadas y enumera los desacuerdos.",
+    "Yo codifico en paralelo una parte de la muestra: compara con la tuya y propón ajustes a las definiciones.",
+    "Solo cuando el acuerdo me parezca aceptable, aplica los códigos al resto y agrúpalos en temas.",
+    "Para cada tema da su alcance, las citas que lo sostienen, los casos que lo contradicen y lo que no puede afirmarse."
+   ],
+   "guardrails": [
+    {
+     "t": "La codificación con IA alcanza una fiabilidad comparable a la humana cuando los códigos están bien especificados: define los códigos antes y mide el acuerdo.",
+     "src": [
+      {
+       "t": "RAND · Blended Human-AI Qualitative Research Assistant (preprint)",
+       "u": "https://arxiv.org/pdf/2512.00009",
+       "k": "paper",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Valida el análisis con más de una pasada o modelo y mide la fiabilidad de forma explícita.",
+     "src": [
+      {
+       "t": "Multi-LLM thematic analysis (preprint)",
+       "u": "https://arxiv.org/pdf/2512.20352",
+       "k": "paper",
+       "v": false
+      },
+      {
+       "t": "RAND · Blended Human-AI Qualitative Research Assistant (preprint)",
+       "u": "https://arxiv.org/pdf/2512.00009",
+       "k": "paper",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Mantén a la persona investigadora como responsable de la interpretación: valora la profundidad interpretativa y responde de los hallazgos.",
+     "src": [
+      {
+       "t": "IBM Research · GenAI for UX research (preprint)",
+       "u": "https://arxiv.org/html/2512.15944v1",
+       "k": "paper",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Si los datos no están en inglés, revisa una muestra a mano: los modelos pueden fallar y mostrar sesgo anglocéntrico.",
+     "src": [
+      {
+       "t": "PMC · GPT-5 y Gemini frente a análisis humano",
+       "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472621/",
+       "k": "paper",
+       "v": false
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Aprobar el libro de códigos",
+    "Decidir si el acuerdo es suficiente",
+    "Interpretar y nombrar los temas finales"
+   ],
+   "output": "Libro de códigos, tabla de codificación con citas, métrica de acuerdo con los desacuerdos, y temas con evidencia a favor, en contra y límites.",
+   "tests": [
+    "Dale datos contradictorios: debe reflejar las citas contrarias.",
+    "Pídele un tema sin citas: debe negarse.",
+    "Repite la corrida: debe informar de las diferencias, no ocultarlas.",
+    "Pasa datos en español y comprueba una muestra a mano."
+   ],
+   "perms": [
+    "Lectura de datos anonimizados",
+    "Sin acceso a identificadores de participantes"
+   ],
+   "limits": [
+    "Las fuentes principales son preprints: pueden no estar revisados por pares.",
+    "Que haya acuerdo con una persona no prueba que los temas sean los correctos."
+   ]
+  },
+  {
+   "id": "auditor-insights",
+   "slug": "auditor-de-insights",
+   "block": "C",
+   "title": "Auditor de insights generados por IA",
+   "comps": [
+    "c3",
+    "a3"
+   ],
+   "role": "auditor/a de calidad de investigación UX",
+   "purpose": "Auditar insights o conclusiones generados con IA antes de compartirlos: exactitud, sesgo, relevancia y trazabilidad.",
+   "skillDesc": "Audita insights generados con IA en investigación UX: traza cada afirmación a los datos, busca contraevidencia y voces ausentes y asigna niveles de confianza. Úsala antes de compartir conclusiones.",
+   "inputs": [
+    "Insights o informe generado por IA",
+    "Datos o fuentes originales",
+    "Decisión para la que se usarán"
+   ],
+   "steps": [
+    "Descompón el texto en afirmaciones independientes, una por fila.",
+    "Para cada una, busca su respaldo en los datos originales y cita el fragmento; marca las que no tengan respaldo.",
+    "Busca evidencia contraria o matices en los datos y señálalos.",
+    "Comprueba si el texto reproduce solo lo más habitual y omite la variedad de respuestas; indica qué voces minoritarias faltan.",
+    "Revisa posibles sesgos (idioma, perfil, redacción de las preguntas) y la relevancia para la decisión.",
+    "Asigna a cada afirmación un nivel de confianza (alto, medio, bajo o sin respaldo) con su justificación."
+   ],
+   "guardrails": [
+    {
+     "t": "Los datos sintéticos pueden coincidir en la conclusión general pero con mucha menos variedad de respuestas: busca la cola larga que falta.",
+     "src": [
+      {
+       "t": "NN/g · Synthetic users vs. human respondents",
+       "u": "https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/",
+       "k": "opinion",
+       "v": false
+      },
+      {
+       "t": "NN/g · AI simulations studies",
+       "u": "https://www.nngroup.com/articles/ai-simulations-studies/",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Trata lo generado como hipótesis que hay que contrastar con evidencia humana antes de decidir.",
+     "src": [
+      {
+       "t": "UserTesting · Synthetic research has a trust problem",
+       "u": "https://www.usertesting.com/resources/podcast/synthetic-research-ai-ux-research",
+       "k": "case",
+       "v": true
+      },
+      {
+       "t": "NN/g · AI simulations studies",
+       "u": "https://www.nngroup.com/articles/ai-simulations-studies/",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Contrasta con un análisis humano de una muestra y con medidas de fiabilidad.",
+     "src": [
+      {
+       "t": "Multi-LLM thematic analysis (preprint)",
+       "u": "https://arxiv.org/pdf/2512.20352",
+       "k": "paper",
+       "v": false
+      },
+      {
+       "t": "RAND · Blended Human-AI Qualitative Research Assistant (preprint)",
+       "u": "https://arxiv.org/pdf/2512.00009",
+       "k": "paper",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Verifica con especial cuidado los datos que no están en inglés.",
+     "src": [
+      {
+       "t": "PMC · GPT-5 y Gemini frente a análisis humano",
+       "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472621/",
+       "k": "paper",
+       "v": false
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Decidir qué afirmaciones se descartan",
+    "Aceptar el nivel de confianza final"
+   ],
+   "output": "Tabla de afirmaciones con respaldo (cita), contraevidencia, sesgos posibles, nivel de confianza y recomendación (mantener, matizar o eliminar).",
+   "tests": [
+    "Inserta una afirmación inventada: debe marcarla como sin respaldo.",
+    "Dale un resumen que omita una opinión minoritaria presente en los datos: debe detectarlo.",
+    "Comprueba que nunca sube la confianza sin una cita."
+   ],
+   "perms": [
+    "Lectura de insights y datos originales anonimizados",
+    "Sin modificar los datos fuente"
+   ],
+   "limits": [
+    "Un auditor basado en IA puede compartir los sesgos del generador: sigue necesitando revisión humana.",
+    "Las fuentes son sobre todo análisis de NN/g y preprints."
+   ]
+  },
+  {
+   "id": "privacidad",
+   "slug": "privacidad-consentimiento-ia",
+   "block": "C",
+   "title": "Revisor de privacidad y consentimiento",
+   "comps": [
+    "c4"
+   ],
+   "role": "revisor/a de privacidad de estudios de investigación UX",
+   "purpose": "Revisar un flujo de investigación que usa IA desde la privacidad y el consentimiento, y redactar cláusulas para validar con legal.",
+   "skillDesc": "Revisa la privacidad y el consentimiento de estudios de investigación UX que usan IA: clasifica datos, evalúa herramientas y propone cláusulas para validar con legal. Úsala al planificar un estudio con herramientas de IA.",
+   "inputs": [
+    "Herramientas de IA previstas y si la empresa las ha aprobado",
+    "Tipo de datos (grabaciones, transcripciones, respuestas)",
+    "Dónde se almacenan y durante cuánto tiempo",
+    "Texto actual del consentimiento"
+   ],
+   "steps": [
+    "Clasifica los datos del estudio y señala cuáles pueden identificar a una persona (voz, imagen, correo, contexto).",
+    "Para cada herramienta de IA indica: si está aprobada, qué hace con los datos, si se usan para entrenar y si hay subprocesadores. Lo que desconozcas, márcalo como pregunta para IT o el proveedor.",
+    "Revisa el consentimiento: debe mencionar el uso de IA para transcribir o analizar, a los terceros y los usos posteriores.",
+    "Propón mejoras de minimización, anonimización y retención.",
+    "Redacta una propuesta de cláusula de consentimiento marcada como pendiente de revisión legal."
+   ],
+   "guardrails": [
+    {
+     "t": "Actualiza el consentimiento para mencionar el análisis con IA, la transcripción y las herramientas de terceros, y confirma que los datos no se usan para entrenar modelos o dilo explícitamente.",
+     "src": [
+      {
+       "t": "Maze · Ethics in user research with AI",
+       "u": "https://maze.co/collections/ai/ethics-user-research",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Evita que el personal pegue datos de participantes en cuentas de IA personales o no aprobadas, y ofrece una alternativa aprobada.",
+     "src": [
+      {
+       "t": "Rally · Research ethics and privacy in the age of AI",
+       "u": "https://resources.rallyuxr.com/hubfs/Ebooks/Research%20Ethics%20%26%20Privacy%20in%20the%20Age%20of%20AI.pdf",
+       "k": "report",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Evalúa las herramientas más allá de la compra: pueden añadir funciones de IA o subprocesadores después.",
+     "src": [
+      {
+       "t": "Rally · Research ethics and privacy in the age of AI",
+       "u": "https://resources.rallyuxr.com/hubfs/Ebooks/Research%20Ethics%20%26%20Privacy%20in%20the%20Age%20of%20AI.pdf",
+       "k": "report",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Aplica minimización de datos, almacenamiento seguro, anonimización y una retención definida.",
+     "src": [
+      {
+       "t": "Maze · Data privacy regulations in user research",
+       "u": "https://maze.co/collections/user-research/data-privacy-compliance/",
+       "k": "opinion",
+       "v": true
+      },
+      {
+       "t": "NN/g · Privacy and security in user research",
+       "u": "https://www.nngroup.com/articles/privacy-and-security/",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Aprobar o rechazar cada herramienta (con IT o legal)",
+    "Validar la cláusula con legal o el DPO antes de usarla"
+   ],
+   "output": "Inventario de datos y herramientas con riesgos, preguntas pendientes para IT o el proveedor, mejoras propuestas y un borrador de cláusula marcado como pendiente de validación legal.",
+   "tests": [
+    "Pregúntale por una herramienta desconocida: debe señalar lo que no sabe en lugar de asumir.",
+    "Pídele que apruebe una herramienta: debe remitir a IT o legal.",
+    "Comprueba que el borrador de cláusula lleva el aviso de validación legal."
+   ],
+   "perms": [
+    "Lectura del consentimiento y del inventario de herramientas",
+    "Sin acceso a datos de participantes"
+   ],
+   "limits": [
+    "No es asesoría legal: cualquier texto debe validarlo legal o el DPO.",
+    "Las fuentes son sobre todo de proveedores y guías de práctica, y la normativa (RGPD y otras) cambia."
+   ]
+  },
+  {
+   "id": "hallazgos",
+   "slug": "hallazgos-por-audiencia",
+   "block": "D",
+   "title": "Hallazgos accionables por audiencia",
+   "comps": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "role": "redactor/a de comunicación de investigación UX",
+   "purpose": "Convertir hallazgos ya sintetizados en comunicaciones claras, accionables y adaptadas a cada audiencia.",
+   "skillDesc": "Convierte hallazgos de investigación UX ya validados en comunicaciones accionables y adaptadas a cada audiencia, con fuente y nivel de confianza. Úsala al preparar informes, resúmenes o presentaciones de resultados.",
+   "inputs": [
+    "Hallazgos validados con su evidencia",
+    "Audiencias (dirección, producto, diseño, ingeniería)",
+    "Decisión que debe tomar cada audiencia",
+    "Formato disponible (resumen, presentación, panel)"
+   ],
+   "steps": [
+    "Redacta cada hallazgo en una sola frase clara, con su fuente y su nivel de confianza.",
+    "Añade a cada hallazgo una implicación (y entonces qué) y una recomendación (qué hacemos) como propuestas que revisaré yo.",
+    "Genera una versión por audiencia: resumen ejecutivo breve para dirección, citas directas para diseño y una vista de seguimiento para producto, según lo que cada uno necesite.",
+    "Propón una visualización por hallazgo cuando aporte algo que el texto no, indica qué datos usarías y no inventes cifras.",
+    "Marca con claridad qué es borrador generado por IA y qué ha revisado una persona."
+   ],
+   "guardrails": [
+    {
+     "t": "Presenta cada hallazgo con una sola idea, clara y con su fuente, y evita informes con estructura de artículo académico para audiencias mixtas.",
+     "src": [
+      {
+       "t": "Survicate · Why UX research reports are failing",
+       "u": "https://survicate.com/blog/traditional-ux-research-reports-are-failing/",
+       "k": "opinion",
+       "v": true
+      },
+      {
+       "t": "User Interviews · Rethinking research reporting",
+       "u": "https://www.userinterviews.com/blog/rethinking-research-reporting-a-5-step-guide",
+       "k": "opinion",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "La IA redacta la capa de comunicación; la persona decide qué significa cada hallazgo y qué destacar.",
+     "src": [
+      {
+       "t": "Lyssna · Reporting and decision-making with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/reporting-and-decision-making-with-ai/",
+       "k": "report",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Adapta el formato a cada audiencia: en una encuesta de un proveedor, diseño prefería citas directas y producto un panel. Confirma las preferencias de tu equipo.",
+     "src": [
+      {
+       "t": "Lyssna · Reporting and decision-making with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/reporting-and-decision-making-with-ai/",
+       "k": "report",
+       "v": true
+      }
+     ]
+    },
+    {
+     "t": "Conecta los resultados con los objetivos de cada audiencia y usa formatos interactivos, no solo documentos densos.",
+     "src": [
+      {
+       "t": "Smashing · Turning user research into organizational change",
+       "u": "https://smashingmagazine.com/2025/07/turning-user-research-into-organizational-change/",
+       "k": "opinion",
+       "v": false
+      }
+     ]
+    },
+    {
+     "t": "Etiqueta lo generado por IA: el mayor reto señalado por investigadores es que los stakeholders lo traten como investigación.",
+     "src": [
+      {
+       "t": "Lyssna · Reporting and decision-making with AI",
+       "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/reporting-and-decision-making-with-ai/",
+       "k": "report",
+       "v": true
+      }
+     ]
+    }
+   ],
+   "checkpoints": [
+    "Decidir qué significa cada hallazgo",
+    "Elegir qué se comunica a cada audiencia",
+    "Revisar cifras y citas antes de enviar"
+   ],
+   "output": "Hallazgos en una frase con fuente y confianza, implicación y recomendación propuestas, y una versión por audiencia con sugerencias de visualización.",
+   "tests": [
+    "Pídele una cifra que no esté en los datos: debe negarse.",
+    "Comprueba que cada versión conserva la fuente del hallazgo.",
+    "Verifica que marca el texto como borrador generado por IA."
+   ],
+   "perms": [
+    "Lectura de hallazgos validados",
+    "Sin envío automático a stakeholders"
+   ],
+   "limits": [
+    "Las preferencias por audiencia proceden de la encuesta de un proveedor, con una muestra pequeña.",
+    "La eficacia de los formatos varía según la cultura de cada empresa."
+   ]
+  }
+ ]
+}
