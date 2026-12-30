@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar de UX Research e IA</title>
+<style>
+/* ===== Marca: crema y burdeos, Season Mix (titulos) y Arial (cuerpo) =====
+   Season Mix es una fuente de prueba que no se puede redistribuir: no se incrusta.
+   Se usa si esta instalada en el equipo; si no, se cae a Calibri. */
+@font-face{font-family:"BrandHead";font-style:normal;font-weight:600;
+  src:local("Season Mix-TRIAL SemiBold"),local("SeasonMix-TRIAL-SemiBold"),local("Season Mix SemiBold"),local("SeasonMix-SemiBold"),local("Season Mix"),local("Calibri"),local("Carlito");}
+:root{
+  --bg:#F6F1EB; --panel:#EFE6DD; --surface:#F6F1EB; --ink:#310501; --muted:rgba(49,5,1,.74);
+  --line:#D0D0D0; --accent:#6B022B; --on-accent:#F6F1EB; --hi:#E4471D;
+  --bar:#310501; --bar-hi:#6B022B; --barbg:#E6E6E6; --moon:#310501; --moon-bg:#D0D0D0;
+  --ring:#D0D0D0; --ring-hi:#6B022B; --dot:#310501;
+  --c-paper:#6B022B; --c-report:#E4471D; --c-opinion:#310501; --c-product:#A47F52; --c-case:#8C3C3E;
+  --head:"BrandHead",Calibri,Carlito,"Segoe UI",Arial,sans-serif;
+  --body:Arial,"Helvetica Neue",Helvetica,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#310501; --panel:#310501; --surface:rgba(246,241,235,.06); --ink:#F6F1EB; --muted:rgba(246,241,235,.78);
+    --line:rgba(246,241,235,.2); --accent:#EE4710; --on-accent:#F6F1EB; --hi:#EB7A5B;
+    --bar:#F6F1EB; --bar-hi:#EE4710; --barbg:rgba(246,241,235,.18); --moon:#F6F1EB; --moon-bg:rgba(246,241,235,.2);
+    --ring:rgba(246,241,235,.16); --ring-hi:#EE4710; --dot:#F6F1EB;
+    --c-paper:#EB7A5B; --c-report:#EE4710; --c-opinion:#F6F1EB; --c-product:#A47F52; --c-case:#F6BFAB;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#310501; --panel:#310501; --surface:rgba(246,241,235,.06); --ink:#F6F1EB; --muted:rgba(246,241,235,.78);
+  --line:rgba(246,241,235,.2); --accent:#EE4710; --on-accent:#F6F1EB; --hi:#EB7A5B;
+  --bar:#F6F1EB; --bar-hi:#EE4710; --barbg:rgba(246,241,235,.18); --moon:#F6F1EB; --moon-bg:rgba(246,241,235,.2);
+  --ring:rgba(246,241,235,.16); --ring-hi:#EE4710; --dot:#F6F1EB;
+  --c-paper:#EB7A5B; --c-report:#EE4710; --c-opinion:#F6F1EB; --c-product:#A47F52; --c-case:#F6BFAB;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px 48px}
+
+/* Portada: titulo abajo, subtitulo y fecha en Arial, motivo de circulos concentricos */
+header.cover{position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 0 28px}
+.motif{position:absolute;right:-70px;top:50%;transform:translateY(-50%);width:560px;height:560px;pointer-events:none}
+.motif circle{fill:none;stroke:var(--ring);stroke-width:1}
+.motif circle.hi{stroke:var(--ring-hi);stroke-width:1.6}
+.motif circle.dot{fill:var(--dot);stroke:none}
+.tracker{position:absolute;top:14px;left:0;margin:0;font-size:12px;color:var(--muted)}
+header.cover h1{position:relative;font-family:var(--head);font-weight:600;font-size:clamp(32px,5vw,44px);line-height:1.12;margin:0;max-width:16ch;letter-spacing:-.005em}
+.subtitle{position:relative;font-size:clamp(16px,2.2vw,20px);margin:12px 0 0;max-width:46ch}
+.date{position:relative;font-size:14px;margin:10px 0 0;color:var(--ink)}
+.theme{position:absolute;top:8px;right:0;font-family:var(--body);font-size:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:6px 12px;cursor:pointer}
+
+/* Pestanas: el elemento activo va en barra burdeos, como la agenda de la plantilla */
+nav.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{font-family:var(--body);font-size:16px;background:none;border:none;color:var(--ink);padding:12px 20px;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent);font-weight:700}
+
+.panel{background:var(--panel);padding:32px}
+:root[data-theme="dark"] .panel{border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .panel{border:1px solid var(--line)}}
+.view{display:none}.view.on{display:block}
+
+/* Listas: columna crema a la izquierda y panel beige a la derecha */
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:0}
+aside{padding:28px 28px 28px 0;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px)}
+.layout main{background:var(--panel);padding:28px 32px;min-width:0}
+:root[data-theme="dark"] .layout main{border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .layout main{border:1px solid var(--line)}}
+.filter{margin-bottom:24px}
+.filter h2{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 8px}
+.search,.select{width:100%;font-family:var(--body);font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-direction:column;gap:4px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font-family:var(--body);font-size:14px;padding:8px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip .n{color:var(--muted);font-size:12px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.85}
+.chip .dot{width:10px;height:10px;display:inline-block;margin-right:8px;flex:none}
+.chip .lab{display:flex;align-items:center}
+.reset{font-family:var(--body);font-size:13px;background:none;border:none;color:var(--ink);cursor:pointer;padding:0;text-decoration:underline}
+.count{font-size:12px;color:var(--muted);margin:0 0 4px}
+.month{font-family:var(--head);font-weight:600;font-size:25px;margin:32px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.item .date{font-size:12px;color:var(--muted);margin:4px 0 0}
+.score{display:block;margin-top:10px;font-family:var(--head);font-weight:600;font-size:32px;line-height:1;color:var(--ink)}
+.score small{display:block;font-family:var(--body);font-size:11px;font-weight:400;color:var(--muted);margin-top:3px}
+.kind{display:inline-flex;align-items:center;gap:6px;font-family:var(--body);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin:0 10px 8px 0}
+.kind::before{content:"";width:10px;height:10px;background:var(--kc,var(--ink));flex:none}
+.k-paper{--kc:var(--c-paper)}.k-report{--kc:var(--c-report)}.k-opinion{--kc:var(--c-opinion)}.k-product{--kc:var(--c-product)}.k-case{--kc:var(--c-case)}
+.plat{font-size:12px;color:var(--muted)}
+.item h3{font-family:var(--head);font-weight:600;font-size:20px;line-height:1.25;margin:0 0 4px}
+.item h3 a{text-decoration:none}
+.item h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.src{font-size:12px;color:var(--muted);margin:0 0 8px}
+.item p.sum{margin:0 0 8px;max-width:70ch}
+.why{margin:0;max-width:70ch}
+.why b{font-weight:700}
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px;max-width:460px}
+.meter{font-size:11px;color:var(--muted)}
+.meter .bar{display:block;height:6px;background:var(--barbg);margin-top:4px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--bar)}
+.hn{font-size:12px;color:var(--muted);margin-top:8px}
+.tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;color:var(--ink);border:1px solid var(--line);padding:2px 8px}
+.tag.c{border-style:dashed}
+.empty{padding:40px 0;color:var(--muted);max-width:60ch}
+
+h2.sec{font-family:var(--head);font-weight:600;font-size:25px;line-height:1.2;margin:36px 0 8px}
+h2.sec:first-child{margin-top:0}
+.lead{margin:0 0 16px;max-width:66ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--surface);padding:16px}
+.card h4{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 4px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card a{text-underline-offset:3px}
+.below{margin-top:48px}
+
+/* Senales */
+.sig{border-left:6px solid var(--bar);background:var(--surface);padding:14px 18px;margin-bottom:12px}
+.sig.up{border-left-color:var(--hi)}
+.sig h3{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 2px}
+.sig .meta{font-size:12px;color:var(--muted);margin:0 0 6px}
+.sig ul{margin:0;padding-left:18px;font-size:14px}
+.tip{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);padding:14px 18px;margin:0 0 20px}
+.tip .bulb{flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.tip .bulb svg{width:20px;height:20px;stroke:var(--bg);fill:none;stroke-width:1.4}
+.tip h3{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 2px}
+.tip p{margin:0;font-size:14px;color:var(--muted)}
+.trow{display:grid;grid-template-columns:minmax(150px,240px) 1fr 40px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.trow>span:last-child{font-weight:700;text-align:right}
+.spark{display:flex;align-items:flex-end;gap:4px;height:36px}
+.spark i{flex:1;background:var(--bar);min-height:2px}
+.spark i.last{background:var(--bar-hi)}
+.note{margin-top:14px;font-size:12px;color:var(--muted);max-width:72ch}
+
+/* Metodologia con IA: lunas de cobertura */
+.blk-h{margin-top:36px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);margin:0 0 8px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.moon{flex:none;vertical-align:middle}
+.comp{border:1px solid var(--line);background:var(--surface);margin-bottom:8px}
+.comp summary{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:center;padding:12px 16px;cursor:pointer;font-size:16px;list-style:none}
+.comp summary::-webkit-details-marker{display:none}
+.comp summary::before{content:"+";float:left;margin-right:10px;font-weight:700}
+.comp[open] summary::before{content:"–"}
+.comp summary span.name{display:block;padding-left:22px;text-indent:-22px}
+.cov{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.cov.gap{color:var(--ink);font-weight:700}
+.comp ul{margin:0;padding:4px 18px 16px 40px}
+.comp li{margin:12px 0}
+.comp li a{font-weight:700;text-underline-offset:3px}
+.comp li .m{display:block;font-size:12px;color:var(--muted)}
+.comp li .x{display:block;font-size:14px;color:var(--muted);max-width:72ch}
+.gaps{border-left:6px solid var(--hi);background:var(--surface);padding:12px 16px;margin:0 0 6px;font-size:14px}
+
+/* Taller */
+.ws-blk{margin:28px 0 10px;font-family:var(--head);font-weight:600;font-size:20px}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ws-card{text-align:left;font-family:var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:12px 14px;cursor:pointer}
+.ws-card b{display:block;font-family:var(--head);font-weight:600;font-size:18px;margin-bottom:3px}
+.ws-card span{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.ws-card[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ws-card[aria-pressed="true"] span{color:inherit;opacity:.9}
+.ws-panel{margin-top:28px;border-top:1px solid var(--ink);padding-top:22px}
+.ws-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.ws-cfg label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+.ws-cfg select,.ws-cfg textarea{width:100%;font-family:var(--body);font-size:14px;padding:9px 10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ws-cfg .wide{grid-column:1/-1}
+.warn{border-left:6px solid var(--hi);background:var(--surface);padding:10px 14px;font-size:14px;margin:10px 0}
+.out{width:100%;min-height:380px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5;padding:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+.btn{font-family:var(--body);font-weight:700;font-size:14px;padding:10px 20px;border:none;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.copystat{font-size:13px;color:var(--muted);margin-left:10px}
+.ev{list-style:none;margin:8px 0 0;padding:0}
+.ev li{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ev .lv{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border:1px solid var(--ink);padding:1px 7px;margin-right:6px}
+.ev .lv.a{background:var(--ink);color:var(--bg)}
+.ev .lv.c{border-style:dashed}
+.ev .vend{font-size:12px;color:var(--muted);margin-right:6px}
+.ev .srcs{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.ev .srcs a{text-underline-offset:3px}
+
+footer.foot{margin-top:28px;font-size:12px;color:var(--muted);max-width:90ch}
+
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;padding:20px 0 8px}
+  .layout main{padding:20px}
+  .panel{padding:20px}
+  .chips{flex-direction:row;flex-wrap:wrap}
+  .item{grid-template-columns:1fr;gap:4px}
+  .item .date{margin:0}
+  .score{display:inline-block;margin:0 8px 0 0}.score small{display:inline}
+  .comp summary{grid-template-columns:1fr}
+  .trow{grid-template-columns:1fr 1fr 32px}
+  .motif{opacity:.55;right:-200px}
+  header.cover{min-height:240px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{aside,.theme,nav.tabs,.motif{display:none}.layout{display:block}.view{display:block!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="cover">
+    <svg class="motif" viewBox="0 0 560 560" aria-hidden="true" focusable="false"><circle cx="280" cy="280" r="10"/><circle cx="280" cy="280" r="26"/><circle cx="280" cy="280" r="42"/><circle cx="280" cy="280" r="58"/><circle cx="280" cy="280" r="74"/><circle cx="280" cy="280" r="106"/><circle cx="280" cy="280" r="122"/><circle cx="280" cy="280" r="138"/><circle cx="280" cy="280" r="154"/><circle cx="280" cy="280" r="170"/><circle cx="280" cy="280" r="186"/><circle cx="280" cy="280" r="202"/><circle cx="280" cy="280" r="218"/><circle cx="280" cy="280" r="234"/><circle cx="280" cy="280" r="250"/><circle cx="280" cy="280" r="266"/><circle class="hi" cx="280" cy="280" r="90"/><circle class="dot" cx="280" cy="280" r="5"/></svg>
+    <p class="tracker">Radar semanal</p>
+    <button class="theme" id="themeBtn" type="button">Cambiar tema</button>
+    <h1>Radar de UX Research e IA</h1>
+    <p class="subtitle">Señales del sector, artículos de la comunidad y metodología con IA</p>
+    <p class="date"><span id="stamp">Cargando…</span> <span id="stamp2"></span></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" id="t-signals" aria-selected="true" data-view="signals">Señales</button>
+    <button role="tab" id="t-method" aria-selected="false" data-view="method">Metodología con IA</button>
+    <button role="tab" id="t-workshop" aria-selected="false" data-view="workshop">Taller</button>
+    <button role="tab" id="t-community" aria-selected="false" data-view="community">Comunidad</button>
+    <button role="tab" id="t-curated" aria-selected="false" data-view="curated">Fuentes de referencia</button>
+  </nav>
+
+  <!-- SEÑALES -->
+  <section class="view on" id="v-signals" role="tabpanel" aria-labelledby="t-signals">
+    <div class="panel"><div id="signals"></div></div>
+  </section>
+
+  <!-- METODOLOGÍA CON IA -->
+  <section class="view" id="v-method" role="tabpanel" aria-labelledby="t-method">
+    <div class="panel"><div id="method"></div></div>
+  </section>
+
+  <!-- TALLER -->
+  <section class="view" id="v-workshop" role="tabpanel" aria-labelledby="t-workshop">
+    <div class="panel"><div id="workshop"></div></div>
+  </section>
+
+  <!-- COMUNIDAD y REFERENCIA comparten estructura -->
+  <section class="view" id="v-community" role="tabpanel" aria-labelledby="t-community">
+    <div class="layout" id="layout-community"></div>
+  </section>
+  <section class="view" id="v-curated" role="tabpanel" aria-labelledby="t-curated">
+    <div class="layout" id="layout-curated"></div>
+    <div class="panel below">
+      <h2 class="sec">Fuentes para vigilar</h2>
+      <div class="grid" id="sources"></div>
+      <h2 class="sec">Lecturas de referencia</h2>
+      <p class="lead">No son un plan de estudio: son puntos de apoyo para volver cuando los necesites.</p>
+      <div class="grid" id="reads"></div>
+      <p class="note">Los libros salen de conocimiento general, no de una búsqueda. Comprueba ediciones y disponibilidad.</p>
+    </div>
+  </section>
+  <footer class="foot"><p>Fuente: feeds RSS de Substack, Medium y webs de referencia; Hacker News para medir el eco. Puntuación según el modo indicado en la cabecera.</p></footer>
+</div>
+
+<script>
+var TOPICS = {
+  sim:  "Usuarios simulados",
+  asist:"Investigación asistida",
+  dis:  "Diseño de producto con IA",
+  ops:  "ResearchOps y democratización",
+  met:  "Metodologías y skills"
+};
+var KINDS = {
+  paper:  {t:"Paper", c:"var(--c-paper)"},
+  report: {t:"Informe con datos", c:"var(--c-report)"},
+  opinion:{t:"Artículo o análisis", c:"var(--c-opinion)"},
+  product:{t:"Herramienta o producto", c:"var(--c-product)"},
+  case:   {t:"Caso o conversación", c:"var(--c-case)"}
+};
+var MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var DATA = {articles:[], trends:{baseline:true,new:[],rising:[],series:{},weeks:[]}, week:"", generated:""};
+var CUR = {items:[], sources:[], reads:[]};
+var COMP = {blocks:[]};
+var WS = {reviewed:"", templates:[]};
+var wsState = {tid:null, fmt:"prompt", place:"corp", lang:"español", ctx:""};
+var wsBound = false;
+var COMPS = {};
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function safeUrl(u){return /^https?:\/\//i.test(u)?u:"#"}
+function dateLabel(d){
+  if(!d) return "s/f";
+  var p=d.split("-");
+  if(p.length===3) return parseInt(p[2],10)+" "+MES[parseInt(p[1],10)-1].slice(0,3)+" "+p[0];
+  if(p.length===2) return MES[parseInt(p[1],10)-1].slice(0,3)+" "+p[0];
+  return p[0];
+}
+function groupKey(d){ if(!d) return "0000"; var p=d.split("-"); return p[0]+"-"+(p[1]||"00"); }
+function groupLabel(k){
+  if(k==="0000") return "Sin fecha visible en la fuente";
+  var p=k.split("-");
+  if(p[1]==="00") return p[0]+" (mes sin precisar)";
+  var m=MES[parseInt(p[1],10)-1];
+  return m.charAt(0).toUpperCase()+m.slice(1)+" de "+p[0];
+}
+
+/* ---------- lista filtrable (sirve para Comunidad y para Fuentes de referencia) ---------- */
+function makeList(opts){
+  var st={topic:null,kind:null,platform:null,q:"",sort:opts.defaultSort};
+  var root=document.getElementById(opts.root);
+  root.innerHTML=
+    '<aside aria-label="Filtros">'+
+    '<div class="filter"><h2>Buscar</h2><input class="search" type="search" placeholder="Ej.: sintéticos, agentes" aria-label="Buscar"></div>'+
+    (opts.sorts?'<div class="filter"><h2>Ordenar por</h2><select class="select" aria-label="Ordenar por">'+opts.sorts.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>'}).join("")+'</select></div>':'')+
+    '<div class="filter"><h2>Tema</h2><div class="chips" data-f="topic"></div></div>'+
+    (opts.platforms?'<div class="filter"><h2>Plataforma</h2><div class="chips" data-f="platform"></div></div>':'')+
+    '<div class="filter"><h2>Tipo de fuente</h2><div class="chips" data-f="kind"></div></div>'+
+    '<button class="reset" type="button">Quitar filtros</button></aside>'+
+    '<main><p class="count" aria-live="polite"></p><div class="list"></div></main>';
+  var $=function(s){return root.querySelector(s)};
+
+  function matches(it){
+    if(st.topic && (it.tp||[]).indexOf(st.topic)<0) return false;
+    if(st.kind && it.k!==st.kind) return false;
+    if(st.platform && it.platform!==st.platform) return false;
+    if(st.q){
+      var hay=norm([it.title,it.sum,it.src,it.why,(it.concepts||[]).join(" ")].join(" "));
+      var terms=norm(st.q).split(/\s+/).filter(Boolean);
+      for(var i=0;i<terms.length;i++){ if(hay.indexOf(terms[i])<0) return false; }
+    }
+    return true;
+  }
+  function chip(id,label,n,pressed,dot){
+    return '<button class="chip" type="button" data-id="'+esc(id)+'" aria-pressed="'+pressed+'"><span class="lab">'+(dot?'<span class="dot" style="background:'+dot+'"></span>':'')+esc(label)+'</span><span class="n">'+n+'</span></button>';
+  }
+  function filters(){
+    var items=opts.items(), k, h="";
+    for(k in TOPICS){ h+=chip(k,TOPICS[k],items.filter(function(i){return (i.tp||[]).indexOf(k)>=0}).length,st.topic===k); }
+    $('[data-f="topic"]').innerHTML=h; h="";
+    for(k in KINDS){ h+=chip(k,KINDS[k].t,items.filter(function(i){return i.k===k}).length,st.kind===k,KINDS[k].c); }
+    $('[data-f="kind"]').innerHTML=h;
+    if(opts.platforms){
+      var pl={}; items.forEach(function(i){ if(i.platform) pl[i.platform]=(pl[i.platform]||0)+1 });
+      h=""; Object.keys(pl).forEach(function(p){ h+=chip(p,p,pl[p],st.platform===p); });
+      $('[data-f="platform"]').innerHTML=h;
+    }
+  }
+  function meter(label,v){ return '<span class="meter">'+label+' '+v+'<span class="bar"><i style="width:'+Math.max(2,v)+'%"></i></span></span>'; }
+  function list(){
+    var items=opts.items().filter(matches);
+    items.sort(function(a,b){
+      if(st.sort==="score") return (b.score||0)-(a.score||0);
+      if(st.sort==="hn") return ((b.hn&&b.hn.p)||0)-((a.hn&&a.hn.p)||0);
+      var ga=groupKey(a.d), gb=groupKey(b.d);
+      if(ga!==gb) return ga<gb?1:-1;
+      return (a.d||"")<(b.d||"")?1:-1;
+    });
+    var out="", last=null;
+    items.forEach(function(it){
+      if(opts.group){ var g=groupKey(it.d); if(g!==last){ out+='<h2 class="month">'+esc(groupLabel(g))+'</h2>'; last=g; } }
+      var kd=KINDS[it.k]||KINDS.opinion;
+      out+='<article class="item"><div class="date">'+esc(dateLabel(it.d))+
+        (it.score!=null?'<span class="score">'+it.score+'<small>de 100</small></span>':'')+'</div><div>'+
+        '<span class="kind k-'+esc(it.k)+'">'+esc(kd.t)+'</span>'+(it.platform?'<span class="plat">'+esc(it.platform)+'</span>':'')+
+        '<h3><a href="'+esc(safeUrl(it.u))+'" target="_blank" rel="noopener noreferrer">'+esc(it.title)+'</a></h3>'+
+        '<p class="src">'+esc(it.src)+'</p>'+
+        '<p class="sum">'+esc(it.sum)+'</p>'+
+        (it.why?'<p class="why"><b>Por qué importa</b> '+esc(it.why)+'</p>':'')+
+        (it.s?'<div class="meters" title="Cómo se calcula la puntuación">'+meter("Relevancia",it.s.rel)+meter("Autoridad",it.s.aut)+meter("Eco",it.s.eco)+meter("Novedad",it.s.nov)+'</div>':'')+
+        (it.hn&&(it.hn.p||it.hn.c)?'<div class="hn">Hacker News: '+it.hn.p+' puntos, '+it.hn.c+' comentarios</div>':'')+
+        '<div class="tags">'+(it.tp||[]).map(function(t){return '<span class="tag">'+esc(TOPICS[t]||t)+'</span>'}).join("")+(it.comp||[]).map(function(c){return '<span class="tag c" title="Competencia de metodología con IA">'+esc(COMPS[c]||c)+'</span>'}).join("")+'</div>'+
+        '</div></article>';
+    });
+    $('.list').innerHTML = out || '<p class="empty">'+esc(opts.empty)+'</p>';
+    $('.count').textContent = items.length+" de "+opts.items().length+" entradas";
+  }
+  function render(){ filters(); list(); }
+  root.addEventListener("click",function(e){
+    var b=e.target.closest(".chip"); if(!b) return;
+    var f=b.parentNode.getAttribute("data-f"), id=b.getAttribute("data-id");
+    st[f]=(st[f]===id)?null:id; render();
+  });
+  $('.search').addEventListener("input",function(e){st.q=e.target.value.trim(); list()});
+  var sel=$('.select'); if(sel){ sel.addEventListener("change",function(e){st.sort=e.target.value; list()}); }
+  $('.reset').addEventListener("click",function(){ st={topic:null,kind:null,platform:null,q:"",sort:opts.defaultSort}; $('.search').value=""; if(sel) sel.value=opts.defaultSort; render(); });
+  return {render:render};
+}
+
+/* ---------- señales ---------- */
+function renderSignals(){
+  var t=DATA.trends||{}, h="";
+  if(!DATA.articles.length){
+    h='<p class="empty">Todavía no hay datos. El primer resumen aparecerá cuando se ejecute el radar por primera vez (pestaña Actions de GitHub).</p>';
+  } else {
+    if(t.baseline){
+      h+='<div class="tip"><span class="bulb">'+BULB+'</span><div><h3>Construyendo la línea base</h3><p>Se necesitan al menos 2 semanas de historial para distinguir qué es nuevo o va al alza. Mientras tanto, mira los conceptos más frecuentes.</p></div></div>';
+    }
+    h+='<h2 class="sec">Nuevo esta semana</h2>';
+    if(t.new&&t.new.length){
+      h+=t.new.map(function(s){return sigCard(s,"Aparece por primera vez en estas semanas · "+s.n+" artículos","")}).join("");
+    } else { h+='<p class="lead">'+(t.baseline?'Aún sin datos suficientes.':'Ningún concepto nuevo esta semana.')+'</p>'; }
+    h+='<h2 class="sec">Al alza</h2>';
+    if(t.rising&&t.rising.length){
+      h+=t.rising.map(function(s){return sigCard(s,s.n+" artículos esta semana frente a una media de "+s.prev,"up")}).join("");
+    } else { h+='<p class="lead">'+(t.baseline?'Aún sin datos suficientes.':'Nada destaca por encima de su media.')+'</p>'; }
+    var keys=Object.keys(t.series||{});
+    if(keys.length){
+      h+='<h2 class="sec">Conceptos más frecuentes, últimas 8 semanas</h2><p class="lead">Cada barra es una semana; la oscura es la actual.</p>';
+      keys.forEach(function(c){
+        var arr=t.series[c], mx=Math.max.apply(null,arr.concat([1])), tot=arr.reduce(function(a,b){return a+b},0);
+        h+='<div class="trow"><span>'+esc(c)+'</span><span class="spark" role="img" aria-label="'+esc(c)+': '+arr.join(", ")+'">'+
+          arr.map(function(v,i){return '<i class="'+(i===arr.length-1?'last':'')+'" style="height:'+Math.max(6,Math.round(v/mx*100))+'%" title="'+esc(t.weeks[i]||"")+': '+v+'"></i>'}).join("")+
+          '</span><span>'+tot+'</span></div>';
+      });
+    }
+    var top=DATA.articles.filter(function(a){return a.week===DATA.week}).sort(function(a,b){return b.score-a.score}).slice(0,3);
+    if(top.length){
+      h+='<h2 class="sec">Lo más puntuado de la semana</h2>'+top.map(function(a){
+        return '<div class="sig" style="border-left-color:var(--accent)"><h3><a href="'+esc(safeUrl(a.u))+'" target="_blank" rel="noopener noreferrer">'+esc(a.title)+'</a></h3><p class="meta">'+esc(a.src)+' · puntuación '+a.score+'</p><p style="margin:0">'+esc(a.sum)+'</p></div>';
+      }).join("");
+    }
+  }
+  document.getElementById("signals").innerHTML=h;
+}
+function sigCard(s,meta,cls){
+  return '<div class="sig '+cls+'"><h3>'+esc(s.c)+'</h3><p class="meta">'+esc(meta)+'</p>'+
+    ((s.ex&&s.ex.length)?'<ul>'+s.ex.map(function(e){return '<li><a href="'+esc(safeUrl(e.u))+'" target="_blank" rel="noopener noreferrer">'+esc(e.t)+'</a></li>'}).join("")+'</ul>':'')+'</div>';
+}
+
+/* ---------- metodología con IA ---------- */
+var BULB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
+function moonSvg(level){
+  var bg='fill:var(--moon-bg)', fg='fill:var(--moon)';
+  var h='<svg class="moon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" style="'+bg+'"/>';
+  if(level>=4) h+='<circle cx="10" cy="10" r="9" style="'+fg+'"/>';
+  else if(level===1) h+='<path d="M10 10 L10 1 A9 9 0 0 1 19 10 Z" style="'+fg+'"/>';
+  else if(level===2) h+='<path d="M10 1 A9 9 0 0 1 10 19 Z" style="'+fg+'"/>';
+  else if(level===3) h+='<path d="M10 10 L10 1 A9 9 0 1 1 1 10 Z" style="'+fg+'"/>';
+  return h+'</svg>';
+}
+function moonLevel(n){ return n===0?0:(n<=2?1:(n<=4?2:(n<=7?3:4))); }
+function moonLegend(){
+  return '<p class="legend" aria-label="Leyenda de cobertura"><span>'+moonSvg(0)+'Sin cobertura</span><span>'+moonSvg(1)+'1-2 fuentes</span><span>'+moonSvg(2)+'3-4</span><span>'+moonSvg(3)+'5-7</span><span>'+moonSvg(4)+'8 o más</span></p>';
+}
+function renderMethod(){
+  var all=(DATA.articles||[]).concat(CUR.items||[]);
+  var low=[], h='<p class="lead">Los 15 puntos que quieres dominar, en cuatro bloques. Cada fila cuenta las fuentes del radar que dan orientación concreta sobre ese punto; los huecos señalan dónde falta material.</p>';
+  h+=moonLegend(); var body="";
+  (COMP.blocks||[]).forEach(function(b){
+    body+='<h2 class="sec blk-h">'+esc(b.t)+'</h2>';
+    b.items.forEach(function(c){
+      var list=all.filter(function(it){return (it.comp||[]).indexOf(c.id)>=0}).sort(function(x,y){
+        var a=x.d||"", z=y.d||""; return a<z?1:(a>z?-1:0); });
+      var n=list.length;
+      if(n<3) low.push(c.s);
+      var cov='<span class="cov'+(n===0?' gap':'')+'">'+moonSvg(moonLevel(n))+(n===0?'Sin cobertura':(n+(n===1?' fuente':' fuentes')+(n<3?' · poca':'')))+'</span>';
+      body+='<details class="comp"><summary><span class="name">'+esc(c.t)+'</span>'+cov+'</summary>'+
+        (n?'<ul>'+list.slice(0,8).map(function(it){
+          var kd=(KINDS[it.k]||KINDS.opinion).t;
+          var x=(it.why||it.sum||""); if(x.length>170) x=x.slice(0,167).replace(/\s+\S*$/,"")+"…";
+          return '<li><a href="'+esc(safeUrl(it.u))+'" target="_blank" rel="noopener noreferrer">'+esc(it.title)+'</a><span class="m">'+esc(it.src)+' · '+esc(kd)+' · '+esc(dateLabel(it.d))+'</span><span class="x">'+esc(x)+'</span></li>';
+        }).join("")+(n>8?'<li><span class="m">Hay '+(n-8)+' más. Búscalas por el nombre de la competencia en las pestañas Comunidad o Fuentes de referencia.</span></li>':'')+'</ul>':
+          '<ul><li><span class="x">Ninguna fuente del radar cubre este punto todavía. Se rellenará cuando aparezcan artículos que lo traten.</span></li></ul>')+
+        '</details>';
+    });
+  });
+  if(low.length){ h+='<p class="gaps"><b>Poca cobertura:</b> '+esc(low.join(", "))+'.</p>'; }
+  document.getElementById("method").innerHTML=h+body;
+}
+
+/* ---------- taller: prompts, skills y agentes con la misma base ---------- */
+var BLOCK_NAMES={A:"Cuándo y cómo aplicar la IA",B:"Diseñar estudios",C:"Analizar datos",D:"Comunicar hallazgos"};
+function wsTemplate(){ for(var i=0;i<WS.templates.length;i++){ if(WS.templates[i].id===wsState.tid) return WS.templates[i]; } return null; }
+function evLabel(g){
+  var ks={}, vend=false;
+  g.src.forEach(function(x){ ks[x.k]=1; if(x.v) vend=true; });
+  var lv = ks.paper?{t:"Con estudio",c:"a"} : (g.src.length>=2?{t:"Varias fuentes",c:"b"}:{t:"Fuente única",c:"c"});
+  lv.vend=vend; return lv;
+}
+function srcNames(g){ return g.src.map(function(x){return x.t}).join("; "); }
+function wsPrivacy(){
+  return wsState.place==="personal"
+    ? "AVISO DE PRIVACIDAD: esta herramienta puede no estar aprobada para datos de investigación. No incluyas datos personales ni transcripciones reales de participantes; trabaja solo con datos ficticios o anonimizados."
+    : "PRIVACIDAD: usa solo los datos que la política de mi empresa permite para esta herramienta y no los conserves ni los reutilices fuera de esta tarea.";
+}
+function wsBuild(t){
+  var ctx=wsState.ctx.trim()||"(completa: producto, usuarios, herramientas y restricciones)";
+  var L=[], n=0;
+  var steps=t.steps.map(function(x){n++; return n+". "+x});
+  var rules=t.guardrails.map(function(g){return "- "+g.t+" (Fuentes: "+srcNames(g)+")"});
+  var chk=t.checkpoints.map(function(x){return "- "+x});
+  var ins=t.inputs.map(function(x){return "- "+x});
+  var keep="Basado en fuentes revisadas el "+WS.reviewed+".";
+  if(wsState.fmt==="prompt"){
+    L=["Actúa como "+t.role+". Tu objetivo: "+t.purpose.charAt(0).toLowerCase()+t.purpose.slice(1),"","Contexto del equipo: "+ctx,"Responde en "+wsState.lang+".","",
+      wsPrivacy(),"","Antes de empezar, pídeme lo que falte de esto:"].concat(ins,["","Sigue estos pasos, en este orden:"],steps,
+      ["","Reglas que debes cumplir:"],rules,["","Detente y pregúntame antes de continuar en estos puntos, porque decido yo:"],chk,
+      ["","Formato de salida:",t.output,"","No inventes datos, citas ni cifras. Si no tienes respaldo para algo, dilo."]);
+  } else if(wsState.fmt==="skill"){
+    L=["---","name: "+t.slug,"description: "+t.skillDesc,"---","","# "+t.title,"","## Cuándo usar esta skill",t.purpose,"",
+      "## Contexto","Idioma de respuesta: "+wsState.lang+".","Contexto del equipo: "+ctx,"","## Privacidad",wsPrivacy(),
+      "","## Qué necesito de la persona usuaria"].concat(ins,["","## Proceso"],steps,["","## Guardarraíles (con fuentes)"],rules,
+      ["","## Puntos de decisión humana (detenerse y preguntar)"],chk,["","## Formato de salida",t.output,"",
+      "## Límites y mantenimiento","- "+keep+" Revísala cada 3 meses o cuando cambie la evidencia."].concat(t.limits.map(function(x){return "- "+x})));
+  } else {
+    var tests=t.tests.map(function(x){return "- "+x}), perms=t.perms.map(function(x){return "- "+x}), lim=t.limits.map(function(x){return "- "+x});
+    L=["# Agente: "+t.title,"","## Objetivo",t.purpose,"","## Alcance","Hace: "+t.purpose,
+      "No hace: tomar las decisiones de la sección «Escalado a una persona», enviar comunicaciones o modificar datos sin aprobación expresa.",
+      "","## Contexto","Idioma: "+wsState.lang+".","Equipo y herramientas: "+ctx,"","## Entradas"].concat(ins,["","## Flujo de trabajo"],steps,
+      ["","## Reglas (guardarraíles con fuentes)"],rules,["","## Escalado a una persona (el agente se detiene y pregunta)"],chk,
+      ["","## Permisos mínimos"],perms,["- Cualquier otro permiso debe aprobarlo la persona responsable.","","## Privacidad",wsPrivacy(),
+      "","## Salida esperada",t.output,"","## Pruebas de aceptación (ejecútalas antes de usarlo con datos reales)"],tests,
+      ["","## Trazabilidad y mantenimiento","- Cada afirmación debe poder rastrearse a una fuente o a un dato de entrada.",
+      "- "+keep+" Versión 0.1. Revisar cada 3 meses o cuando cambie la evidencia.","","## Límites conocidos"],lim);
+  }
+  return L.join("\n");
+}
+function renderWorkshop(){
+  var root=document.getElementById("workshop"), t=wsTemplate(), h="";
+  h+='<p class="lead">Genera prompts, skills y especificaciones de agente con la misma base: los pasos del proceso y reglas apoyadas en las fuentes del radar. Cada regla indica qué solidez tiene. Son mi síntesis de esas fuentes, no un método validado: prueba cada plantilla con un caso real antes de compartirla.</p>';
+  ["B","C","D"].forEach(function(b){
+    var list=WS.templates.filter(function(x){return x.block===b});
+    if(!list.length) return;
+    h+='<h2 class="ws-blk">'+esc(BLOCK_NAMES[b])+'</h2><div class="ws-cards">'+list.map(function(x){
+      return '<button class="ws-card" type="button" data-tid="'+esc(x.id)+'" aria-pressed="'+(x.id===wsState.tid)+'"><b>'+esc(x.title)+'</b><span>'+esc(x.purpose)+'</span></button>';
+    }).join("")+'</div>';
+  });
+  if(t){
+    h+='<div class="ws-panel"><h2 class="sec" style="margin-top:0">'+esc(t.title)+'</h2>'+
+      '<div class="ws-cfg">'+
+      '<div><label for="wsFmt">Formato</label><select id="wsFmt"><option value="prompt"'+(wsState.fmt==="prompt"?" selected":"")+'>Prompt para pegar en Claude</option><option value="skill"'+(wsState.fmt==="skill"?" selected":"")+'>Skill (archivo SKILL.md)</option><option value="agent"'+(wsState.fmt==="agent"?" selected":"")+'>Especificación de agente</option></select></div>'+
+      '<div><label for="wsPlace">Dónde lo vas a usar</label><select id="wsPlace"><option value="corp"'+(wsState.place==="corp"?" selected":"")+'>Herramienta aprobada por mi empresa</option><option value="personal"'+(wsState.place==="personal"?" selected":"")+'>Cuenta personal o no lo sé</option></select></div>'+
+      '<div><label for="wsLang">Idioma de respuesta</label><select id="wsLang"><option'+(wsState.lang==="español"?" selected":"")+'>español</option><option'+(wsState.lang==="inglés"?" selected":"")+'>inglés</option></select></div>'+
+      '<div class="wide"><label for="wsCtx">Contexto de tu equipo (opcional)</label><textarea id="wsCtx" rows="2" placeholder="Producto, tipo de usuarios, herramientas, restricciones">'+esc(wsState.ctx)+'</textarea></div></div>'+
+      (wsState.place==="personal"?'<p class="warn">Si no estás segura de que la herramienta esté aprobada, no pegues datos reales de participantes. El texto generado incluye este aviso.</p>':'')+
+      '<textarea id="wsOut" class="out" readonly aria-label="Texto generado"></textarea>'+
+      '<p style="margin:10px 0 0"><button class="btn" type="button" data-act="copy">Copiar</button><span class="copystat" id="wsStat" aria-live="polite"></span></p>'+
+      '<h3 style="font-family:var(--head);margin:28px 0 0">En qué se apoya cada regla</h3>'+
+      '<p class="lead" style="margin:4px 0 0">La etiqueta resume cuántas fuentes y de qué tipo respaldan la regla. «Proveedor» indica que alguna fuente vende productos relacionados.</p>'+
+      '<ul class="ev">'+t.guardrails.map(function(g){
+        var e=evLabel(g);
+        return '<li><span class="lv '+e.c+'">'+esc(e.t)+'</span>'+(e.vend?'<span class="vend">incluye proveedor</span>':'')+esc(g.t)+
+          '<span class="srcs">'+g.src.map(function(x){return '<a href="'+esc(safeUrl(x.u))+'" target="_blank" rel="noopener noreferrer">'+esc(x.t)+'</a>'}).join(" · ")+'</span></li>';
+      }).join("")+'</ul>'+
+      '<p class="note"><b>Pruebas de aceptación:</b> '+esc(t.tests.join(" "))+'</p>'+
+      '<p class="note"><b>Límites:</b> '+esc(t.limits.join(" "))+' Fuentes revisadas el '+esc(WS.reviewed)+'.</p></div>';
+  } else {
+    h+='<p class="empty">Elige una plantilla para generar su texto.</p>';
+  }
+  root.innerHTML=h;
+  var out=document.getElementById("wsOut"); if(out&&t) out.value=wsBuild(t);
+  if(!wsBound){
+    wsBound=true;
+    root.addEventListener("click",function(e){
+      var c=e.target.closest(".ws-card");
+      if(c){ wsState.tid=c.getAttribute("data-tid"); renderWorkshop(); return; }
+      var b=e.target.closest('[data-act="copy"]');
+      if(b){
+        var ta=document.getElementById("wsOut"), st=document.getElementById("wsStat");
+        function ok(){ st.textContent="Copiado"; }
+        function fb(){ ta.focus(); ta.select(); try{ if(document.execCommand("copy")){ ok(); } else { st.textContent="Selecciona el texto y copia con Ctrl+C"; } }catch(x){ st.textContent="Selecciona el texto y copia con Ctrl+C"; } }
+        try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(ta.value).then(ok,fb); } else { fb(); } }catch(x){ fb(); }
+      }
+    });
+    root.addEventListener("change",function(e){
+      var id=e.target.id;
+      if(id==="wsFmt") wsState.fmt=e.target.value;
+      else if(id==="wsPlace") wsState.place=e.target.value;
+      else if(id==="wsLang") wsState.lang=e.target.value;
+      else return;
+      renderWorkshop();
+    });
+    root.addEventListener("input",function(e){
+      if(e.target.id!=="wsCtx") return;
+      wsState.ctx=e.target.value;
+      var t2=wsTemplate(), o=document.getElementById("wsOut"); if(t2&&o) o.value=wsBuild(t2);
+    });
+  }
+}
+
+/* ---------- arranque ---------- */
+var lists={};
+function boot(){
+  COMPS={}; (COMP.blocks||[]).forEach(function(b){b.items.forEach(function(c){COMPS[c.id]=c.s})});
+  lists.community=makeList({root:"layout-community",items:function(){return DATA.articles},platforms:true,group:false,defaultSort:"score",
+    sorts:[["score","Puntuación"],["date","Más recientes"],["hn","Más comentados en Hacker News"]],
+    empty:"No hay artículos con estos filtros, o el radar aún no se ha ejecutado."});
+  lists.curated=makeList({root:"layout-curated",items:function(){return CUR.items},platforms:false,group:true,defaultSort:"date",
+    empty:"Ninguna entrada coincide con estos filtros."});
+  lists.community.render(); lists.curated.render(); renderSignals(); renderMethod(); renderWorkshop();
+  var g=DATA.generated?new Date(DATA.generated):null;
+  document.getElementById("stamp").textContent=g?"Actualizado el "+g.getDate()+" "+MES[g.getMonth()]+" "+g.getFullYear():"Sin datos todavía";
+  document.getElementById("stamp2").textContent=(DATA.week?"Semana "+DATA.week:"")+(DATA.mode==="heuristic"?" · modo sin IA":"");
+  document.getElementById("sources").innerHTML=(CUR.sources||[]).map(function(s){
+    return '<div class="card"><h4><a href="'+esc(safeUrl(s.u))+'" target="_blank" rel="noopener noreferrer">'+esc(s.n)+'</a></h4><p>'+esc(s.p)+'</p></div>'}).join("");
+  document.getElementById("reads").innerHTML=(CUR.reads||[]).map(function(s){
+    var t=s.u?'<a href="'+esc(safeUrl(s.u))+'" target="_blank" rel="noopener noreferrer">'+esc(s.n)+'</a>':esc(s.n);
+    return '<div class="card"><h4>'+t+'</h4><p>'+esc(s.p)+'</p></div>'}).join("");
+}
+function load(url,fallback){
+  return fetch(url,{cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(function(){ return fallback; });
+}
+if(window.__EMBED__){ DATA=window.__EMBED__.data; CUR=window.__EMBED__.curated; COMP=window.__EMBED__.comp; WS=window.__EMBED__.workshop; boot(); }
+else { Promise.all([load("data.json",DATA),load("curated.json",CUR),load("competencies.json",COMP),load("workshop.json",WS)]).then(function(res){ DATA=res[0]; CUR=res[1]; COMP=res[2]; WS=res[3]; boot(); }); }
+
+document.querySelector("nav.tabs").addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  var v=b.getAttribute("data-view");
+  [].forEach.call(document.querySelectorAll("nav.tabs button"),function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+  [].forEach.call(document.querySelectorAll(".view"),function(x){x.classList.toggle("on",x.id==="v-"+v)});
+});
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var r=document.documentElement, cur=r.getAttribute("data-theme");
+  if(!cur){ cur=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"; }
+  r.setAttribute("data-theme", cur==="dark"?"light":"dark");
+});
+</script>
+</body>
+</html>

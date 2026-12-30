@@ -1,0 +1,1016 @@
+{
+ "items": [
+  {
+   "d": "2026-10-16",
+   "k": "opinion",
+   "tp": [
+    "sim"
+   ],
+   "src": "Nielsen Norman Group",
+   "title": "Synthetic Users vs. Human Respondents: Same Conclusion, Less Variation",
+   "sum": "NN/g comparó una encuesta a 604 personas con respuestas generadas por una plataforma de usuarios sintéticos. Ambos conjuntos llegaron a la misma conclusión general, pero los sintéticos mostraron mucha menos variedad de respuestas.",
+   "why": "Es la evidencia más reciente del «colapso de modo»: el sintético repite lo habitual y pierde la cola larga.",
+   "u": "https://www.nngroup.com/articles/synthetic-users-vs-human-respondents/",
+   "comp": [
+    "a1",
+    "a3",
+    "c3"
+   ]
+  },
+  {
+   "d": "2026-11-23",
+   "k": "case",
+   "tp": [
+    "sim",
+    "asist"
+   ],
+   "src": "UserTesting (podcast, ep. 250)",
+   "title": "Synthetic research has a trust problem",
+   "sum": "Mesa redonda sobre por qué lo sintético no equivale a evidencia humana. Defienden que las respuestas generadas se traten como hipótesis y que vayan acompañadas de límites y citas reales de clientes.",
+   "why": "Útil para tu argumentario cuando alguien proponga sustituir participantes.",
+   "u": "https://www.usertesting.com/resources/podcast/synthetic-research-ai-ux-research",
+   "comp": [
+    "a1",
+    "a5",
+    "c3"
+   ]
+  },
+  {
+   "d": "2026-09",
+   "k": "paper",
+   "tp": [
+    "sim",
+    "dis"
+   ],
+   "src": "arXiv 2609.22971",
+   "title": "Automatic multimodal UX improvement recommendations from LLM agent user simulations",
+   "sum": "Propone agentes multimodales que ven la interfaz (no solo el HTML) y simulan a un usuario para detectar problemas de UX y recomendar mejoras en webs reales.",
+   "why": "Una vía concreta para meter evaluación heurística automatizada en el ciclo de diseño.",
+   "u": "https://arxiv.org/pdf/2609.22971",
+   "comp": [
+    "a2",
+    "a4"
+   ]
+  },
+  {
+   "d": "2026-07",
+   "k": "paper",
+   "tp": [
+    "met",
+    "sim"
+   ],
+   "src": "arXiv 2607.20773 (SAP ACC)",
+   "title": "HARP: The Human–AI Research Platform",
+   "sum": "Plataforma para estudiar la interacción humano-LLM con agentes configurables, encuestas y registro de interacciones en un mismo sitio, con un estudio de ejemplo sobre cuánto se retiene de la respuesta de un LLM.",
+   "why": "Pista metodológica para investigar con usuarios cómo interactúan con agentes.",
+   "u": "https://arxiv.org/pdf/2607.20773",
+   "comp": [
+    "a2"
+   ]
+  },
+  {
+   "d": "2026-04",
+   "k": "paper",
+   "tp": [
+    "sim"
+   ],
+   "src": "CHI 2026 · Adobe Research (mención de honor)",
+   "title": "Interview-Informed Generative Agents for Product Discovery: A Validation Study",
+   "sum": "Agentes creados a partir de entrevistas de unos 90 minutos con trabajadores del conocimiento. Aproximan bien las distribuciones de respuesta de la población, pero no sirven para predecir a una persona concreta.",
+   "why": "Marca el uso razonable: cribar conceptos al principio, no sustituir entrevistas.",
+   "u": "https://arxiv.org/abs/2603.29890",
+   "comp": [
+    "a1",
+    "a2",
+    "a4"
+   ]
+  },
+  {
+   "d": "2026-04",
+   "k": "paper",
+   "tp": [
+    "sim",
+    "met"
+   ],
+   "src": "CHI 2026",
+   "title": "Peeking Ahead of the Field Study: Exploring VLM Personas as Support Tools for Embodied Studies in HCI",
+   "sum": "Explora personas basadas en modelos de visión y lenguaje para preparar estudios de campo, y recoge cómo cinco investigadores de HCI imaginan su papel.",
+   "why": "Interesante si trabajas con productos físicos o contextos fuera de pantalla.",
+   "u": "https://research.google/pubs/peeking-ahead-of-the-field-study-exploring-vlm-personas-as-support-tools-for-embodied-studies-in-hci/",
+   "comp": [
+    "a1",
+    "b1"
+   ]
+  },
+  {
+   "d": "2026-04",
+   "k": "paper",
+   "tp": [
+    "dis",
+    "met"
+   ],
+   "src": "CHI 2026 · BMW Group Research",
+   "title": "“What Are You Doing?”: Effects of Intermediate Feedback from Agentic LLM In-Car Assistants",
+   "sum": "Estudia cuánta información intermedia debe dar un asistente agéntico mientras ejecuta tareas de varios pasos. Los usuarios prefieren mucha transparencia al principio y menos a medida que crece la confianza.",
+   "why": "Ejemplo de cómo investigar la experiencia de agentes, no solo usarlos para investigar.",
+   "u": "https://opus.bibliothek.uni-augsburg.de/opus4/files/130310/130310.pdf",
+   "comp": []
+  },
+  {
+   "d": "2025-09",
+   "k": "paper",
+   "tp": [
+    "asist",
+    "met"
+   ],
+   "src": "arXiv 2509.12709",
+   "title": "Harnessing the Power of AI in Qualitative Research: AI-Generated Follow-Up Questions in Semi-Structured Interviews",
+   "sum": "Con un montaje tipo «mago de Oz», analiza cómo cambia una entrevista semiestructurada cuando un LLM sugiere preguntas de seguimiento en tiempo real.",
+   "why": "Modelo de «co-entrevistador» que conserva a la persona investigadora al mando.",
+   "u": "https://arxiv.org/html/2509.12709v1",
+   "comp": [
+    "b2",
+    "c1"
+   ]
+  },
+  {
+   "d": "2024-09",
+   "k": "paper",
+   "tp": [
+    "sim"
+   ],
+   "src": "arXiv 2409.19430",
+   "title": "“Simulacrum of Stories”: Examining LLMs as Qualitative Research Participants",
+   "sum": "Entrevistas con 19 investigadores cualitativos sobre simular participantes con LLM. Les sorprendió que las respuestas sonaran a las humanas, pero cuestionan si encajan en las formas de conocer de la investigación cualitativa.",
+   "why": "La base conceptual de las objeciones. Léelo antes de debatir con producto.",
+   "u": "https://arxiv.org/html/2409.19430v1",
+   "comp": [
+    "a1",
+    "a3"
+   ]
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "sim"
+   ],
+   "src": "Nielsen Norman Group",
+   "title": "Can AI-powered models replace real people? Digital twins and synthetic users in studies",
+   "sum": "Revisa estudios sobre gemelos digitales y usuarios sintéticos. Los modelos basados en entrevistas reproducen mejor a las personas que los basados solo en datos demográficos, pero los sintéticos captan tendencias y no la magnitud ni la variabilidad.",
+   "why": "Resumen ordenado de la evidencia académica en lenguaje de oficio.",
+   "u": "https://www.nngroup.com/articles/ai-simulations-studies/",
+   "comp": [
+    "a1",
+    "a3",
+    "c3"
+   ]
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "sim"
+   ],
+   "src": "Nielsen Norman Group",
+   "title": "Synthetic Users: If, When, and How to Use AI-Generated “Research”",
+   "sum": "Recomienda que lo sintético complemente y no sustituya. Ve un uso válido en investigación documental y en generar hipótesis, no en decisiones finales.",
+   "why": "Postura de referencia que muchos equipos citan.",
+   "u": "https://nngroup.com/articles/synthetic-users/",
+   "comp": [
+    "a1",
+    "a3",
+    "a5"
+   ]
+  },
+  {
+   "d": "2026",
+   "k": "opinion",
+   "tp": [
+    "sim"
+   ],
+   "src": "UX Collective",
+   "title": "Are synthetic users (really) the future of UX research?",
+   "sum": "Repasa estudios y cita el equipo de investigación de SAP, que repitió estudios previos con sintéticos y los comparó con lo que dijeron personas reales. Concluye que sirven como punto de partida, no como resultado definitivo.",
+   "why": "Menciona la encuesta State of Synthetic Users (User Interviews, mayo de 2026, 150 investigadores).",
+   "u": "https://uxdesign.cc/are-synthetic-users-really-the-future-of-ux-research-fd76fcb479ec",
+   "comp": [
+    "a1",
+    "a5"
+   ]
+  },
+  {
+   "d": "2025-03",
+   "k": "opinion",
+   "tp": [
+    "sim"
+   ],
+   "src": "Smashing Magazine · Vitaly Friedman",
+   "title": "How To Argue Against AI-First Research",
+   "sum": "Guía de argumentos para defender la investigación con personas reales frente a las pruebas sintéticas, y de usos de la IA que sí aportan, como la investigación documental.",
+   "why": "Munición práctica para conversaciones con dirección y producto.",
+   "u": "https://smashingmagazine.com/2025/03/how-to-argue-against-ai-first-research/",
+   "comp": [
+    "a3",
+    "a4",
+    "a5"
+   ]
+  },
+  {
+   "d": "2026-04",
+   "k": "product",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "src": "Cookiy AI (nota de prensa)",
+   "title": "Cookiy lanza una skill, CLI y servidor MCP para investigar con personas reales desde cualquier IA",
+   "sum": "Permite que un agente como Claude, ChatGPT o Cursor diseñe un estudio, reclute participantes, lance entrevistas moderadas por IA y devuelva un informe. Prometen 30 o más participantes en menos de dos horas.",
+   "why": "Ejemplo claro de investigación «agéntica». Las cifras son de la propia empresa.",
+   "u": "https://www.globenewswire.com/news-release/2026/04/11/3272106/0/en/Cookiy-Introduces-a-User-Research-Suite-That-Enables-Any-AI-to-Talk-to-Real-People.html",
+   "comp": [
+    "a2",
+    "a5",
+    "b3"
+   ]
+  },
+  {
+   "d": "",
+   "k": "product",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "src": "User Intuition (repositorio de skills)",
+   "title": "Plugin de skills + MCP para entrevistas moderadas por IA desde tu agente",
+   "sum": "Paquete con servidor MCP y skills con flujos y salvaguardas para entrevistas, pruebas de concepto y de prototipo. Funciona con Claude Code, Claude Desktop, ChatGPT, Codex y Cursor.",
+   "why": "Fíjate en cómo codifican el «orden de operaciones» en una skill: es una plantilla para las tuyas.",
+   "u": "https://mcpservers.org/servers/user-intuition/skills",
+   "comp": [
+    "a2",
+    "b3"
+   ]
+  },
+  {
+   "d": "",
+   "k": "product",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "src": "Great Question",
+   "title": "The product builder’s guide to running user interviews with AI",
+   "sum": "Guía para que perfiles no investigadores planifiquen, hagan y sinteticen entrevistas con IA. Incluye skills de Claude descargables para planificar un estudio, redactar un screener y extraer temas de investigación previa.",
+   "why": "Un caso de democratización con material directamente reutilizable.",
+   "u": "https://greatquestion.co/blog/product-builder-user-interviews-ai",
+   "comp": [
+    "b1",
+    "b2",
+    "c1"
+   ]
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "asist"
+   ],
+   "src": "Forrester",
+   "title": "AI-Moderated Interviews Expand How Teams Conduct Customer Research",
+   "sum": "Resumen de un informe sobre moderadores de IA. Los ven como complemento y no como sustituto de la investigación en profundidad, y los recomiendan para conversaciones cortas, de menos de 30 minutos, con resultados orientativos.",
+   "why": "Criterio de elección: profundidad humana o amplitud con IA.",
+   "u": "https://www.forrester.com/blogs/ai-moderated-interviews-expand-how-teams-conduct-customer-research/",
+   "comp": [
+    "a1",
+    "a4"
+   ]
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "asist"
+   ],
+   "src": "Nielsen Norman Group",
+   "title": "AI interviewers",
+   "sum": "Explica cómo funcionan los entrevistadores de IA y concluye que, hoy, aún no valen para entrevistas de descubrimiento semiestructuradas y en profundidad.",
+   "why": "Contrapunto serio a la ola de herramientas de moderación.",
+   "u": "https://nngroup.com/articles/ai-interviewers/",
+   "comp": [
+    "a1",
+    "a5"
+   ]
+  },
+  {
+   "d": "",
+   "k": "case",
+   "tp": [
+    "asist",
+    "met"
+   ],
+   "src": "BuildBetter (fuente secundaria sobre Anthropic)",
+   "title": "How Anthropic ran 1,250 AI-moderated interviews",
+   "sum": "Analiza el estudio de Anthropic: Claude hizo entrevistas adaptativas de 10 a 15 minutos con una guía que investigadores humanos habían revisado y editado, y las personas diseñaron el estudio e interpretaron los resultados.",
+   "why": "Reparto de tareas ejemplar: la IA conduce, el humano diseña e interpreta. Contrasta con la fuente original.",
+   "u": "https://blog.buildbetter.ai/anthropic-ai-interviewer-1250-interviews-ai-moderated-research/",
+   "comp": [
+    "a2",
+    "a3",
+    "c2"
+   ]
+  },
+  {
+   "d": "2026-04-01",
+   "k": "opinion",
+   "tp": [
+    "asist",
+    "ops"
+   ],
+   "src": "Maze",
+   "title": "The next research skill: knowing when to use AI with confidence",
+   "sum": "Defiende que la habilidad clave pasa a ser saber cuándo fiarse de la IA. Cita una tanda de entrevistas moderadas por IA a gran escala hecha por Anthropic en 159 países.",
+   "why": "Encuadre útil para formar a tu equipo en criterio, no solo en herramientas.",
+   "u": "https://maze.co/blog/ai-research-with-confidence/",
+   "comp": [
+    "a3",
+    "a4"
+   ]
+  },
+  {
+   "d": "",
+   "k": "case",
+   "tp": [
+    "asist",
+    "met"
+   ],
+   "src": "Microsoft Design",
+   "title": "AI accelerated research speed and scale without compromising rigor",
+   "sum": "Una investigadora usa IA en todas las fases (captación, muestreo, protocolo, entrevistas moderadas por IA, análisis y entregables) y lanzó diez estudios en una sola semana.",
+   "why": "Caso interno de una gran empresa de producto, con foco en el rigor.",
+   "u": "https://microsoft.design/articles/ai-accelerated-research-speed-and-scale-without-compromising-rigor",
+   "comp": [
+    "a2",
+    "a3",
+    "a4",
+    "b1",
+    "c1"
+   ]
+  },
+  {
+   "d": "2026-03-11",
+   "k": "report",
+   "tp": [
+    "asist",
+    "ops"
+   ],
+   "src": "Maze",
+   "title": "The Future of User Research Report 2026",
+   "sum": "Encuesta a cerca de 500 profesionales. La IA ya es la base del flujo de trabajo y el criterio humano pasa a ser la ventaja. Se usa sobre todo en transcripción, síntesis y generación de preguntas.",
+   "why": "Fotografía del sector con datos. Ojo: Maze vende herramientas de research.",
+   "u": "https://maze.co/blog/future-user-research-2026/",
+   "comp": [
+    "a2",
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "d": "2026-12-09",
+   "k": "report",
+   "tp": [
+    "asist",
+    "sim",
+    "ops"
+   ],
+   "src": "Lyssna",
+   "title": "UX research trends 2026 (actualizado en diciembre)",
+   "sum": "Encuesta a investigadores. La versión de diciembre de 2025 ponía en cabeza el análisis y la síntesis con IA, y los usuarios sintéticos y participantes de IA en segundo lugar. La actualización reparte los porcentajes entre más tendencias.",
+   "why": "Sirve para ver cómo evoluciona la conversación; compara ambas versiones.",
+   "u": "https://lyssna.com/blog/ux-research-trends",
+   "comp": [
+    "a2"
+   ]
+  },
+  {
+   "d": "2026-02-06",
+   "k": "opinion",
+   "tp": [
+    "ops"
+   ],
+   "src": "Maze",
+   "title": "Democratizing UX research: how to do it well",
+   "sum": "Define la democratización de la investigación y la liga a la madurez de la organización. Advierte de que sin formación, roles claros y controles de calidad los resultados se vuelven poco fiables.",
+   "why": "Base para diseñar tu propio modelo de guardarraíles.",
+   "u": "https://maze.co/blog/user-centered-culture-transformation/",
+   "comp": [
+    "a3"
+   ]
+  },
+  {
+   "d": "2026-06-03",
+   "k": "opinion",
+   "tp": [
+    "ops"
+   ],
+   "src": "UserTesting",
+   "title": "AI might finally deliver on the democratisation of UX research, but only with researchers at the centre",
+   "sum": "Sostiene que la IA puede cumplir por fin la promesa de la democratización, siempre que las personas investigadoras sigan en el centro del proceso.",
+   "why": "Posicionamiento del rol de research en un equipo democrático.",
+   "u": "https://www.usertesting.com/blog/ai-and-research-democratization",
+   "comp": [
+    "a3"
+   ]
+  },
+  {
+   "d": "2026",
+   "k": "report",
+   "tp": [
+    "ops"
+   ],
+   "src": "Perspective AI (cita datos de Maze)",
+   "title": "The 2026 Research Democratization Report: how non-researchers now run most studies",
+   "sum": "Según los datos de Maze que cita, los hallazgos los producen sobre todo producto, investigación de mercado y marketing. Propone un modelo de guardarraíles y describe a ResearchOps pasando a la facilitación y el autoservicio.",
+   "why": "Fuente comercial: úsala para ideas y contrasta las cifras en el original.",
+   "u": "https://getperspective.ai/blog/2026-research-democratization-report-non-researchers-run-most-studies",
+   "comp": [
+    "a3"
+   ]
+  },
+  {
+   "d": "2026",
+   "k": "case",
+   "tp": [
+    "ops",
+    "met"
+   ],
+   "src": "Rosenverse (Rosenfeld Media)",
+   "title": "Improving democratized research with CustomGPTs and Gems",
+   "sum": "Charla sobre asistentes personalizados para que producto y diseño investiguen con más criterio, y sobre el riesgo de las herramientas de IA «en la sombra» por seguridad y cumplimiento.",
+   "why": "Encaja con tu idea de integrar el proceso en el ciclo de trabajo.",
+   "u": "https://rosenverse.rosenfeldmedia.com/videos/improving-democratized-research-with-customgpts-and-gems",
+   "comp": [
+    "c4",
+    "b1"
+   ]
+  },
+  {
+   "d": "",
+   "k": "report",
+   "tp": [
+    "asist",
+    "ops"
+   ],
+   "src": "User Interviews",
+   "title": "State of User Research / Research Operations",
+   "sum": "La gran mayoría de investigadores usa IA, pero el 91 % se preocupa por la exactitud de lo que produce.",
+   "why": "El dato de desconfianza que conviene tener a mano.",
+   "u": "https://www.userinterviews.com/state-of-research-operations",
+   "comp": [
+    "a1",
+    "c3"
+   ]
+  },
+  {
+   "d": "2026-05-20",
+   "k": "report",
+   "tp": [
+    "dis"
+   ],
+   "src": "Designer Fund + Foundation Capital",
+   "title": "AI in Design 2026: The inflection point is here",
+   "sum": "La mitad de los diseñadores encuestados ha enviado código generado por IA a producción. El 65 % asume más responsabilidades de producto o ingeniería y el 40 % dice que pasa también a la inversa.",
+   "why": "Contexto para posicionar a investigación en equipos donde los roles se mezclan.",
+   "u": "https://designerfund.com/blog/ai-in-design-2026",
+   "comp": []
+  },
+  {
+   "d": "2026",
+   "k": "report",
+   "tp": [
+    "dis"
+   ],
+   "src": "Figma",
+   "title": "Figma’s 2026 AI report: Can AI help us collaborate better?",
+   "sum": "Con más de 8.000 respuestas y 639 entrevistas. Los diseñadores que participan en desarrollo se duplicaron hasta el 41 % y los desarrolladores que hacen diseño subieron del 44 % al 60 %.",
+   "why": "Datos para hablar de colaboración entre diseño, producto y desarrollo.",
+   "u": "https://www.figma.com/blog/2026-ai-report/",
+   "comp": []
+  },
+  {
+   "d": "2026",
+   "k": "opinion",
+   "tp": [
+    "dis",
+    "ops"
+   ],
+   "src": "Atlassian",
+   "title": "3 lessons from rebuilding Atlassian’s product development lifecycle for people and agents",
+   "sum": "Defiende repensar cómo trabajan juntos producto, diseño e ingeniería, y cómo personas y agentes convierten ideas en valor. La pregunta central es cómo mantener a todos con el mismo entendimiento.",
+   "why": "Un ejemplo de rediseño del ciclo de producto con agentes. Es una visión corporativa.",
+   "u": "https://www.atlassian.com/blog/how-we-build/3-lessons-from-rebuilding-atlassians-product-development-lifecycle-for-people-and-agents",
+   "comp": []
+  },
+  {
+   "d": "2026-12-07",
+   "k": "opinion",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "comp": [
+    "b1",
+    "b2",
+    "a3"
+   ],
+   "src": "Lyssna (guía)",
+   "title": "Planning your research with AI",
+   "sum": "Presenta la planificación como uno de los primeros usos naturales de la IA: borradores de preguntas, guías y lógica de screener. Avisa de que un screener con redacción sesgada puede reclutar a la gente equivocada y sugiere pedirle a la IA que haga de stakeholder escéptico.",
+   "why": "Trucos concretos para planificar más rápido sin dejar de validar el borrador.",
+   "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/planning-your-research-with-ai/"
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "b1",
+    "b2"
+   ],
+   "src": "Nielsen Norman Group",
+   "title": "Plan research with AI: how to use chatbots for research plans",
+   "sum": "Desaconseja pedir un plan completo de una vez. Propone descomponerlo y pedir por partes: primero preguntas de investigación, luego métodos y después criterios de inclusión, y ensamblar el resultado.",
+   "why": "Método paso a paso para planes de estudio con asistentes generales.",
+   "u": "https://nngroup.com/articles/plan-research-ai"
+  },
+  {
+   "d": "2026-09-17",
+   "k": "opinion",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "b3",
+    "b2",
+    "a1"
+   ],
+   "src": "Lyssna (guía)",
+   "title": "Recruiting research participants with AI",
+   "sum": "Separa los usos de bajo riesgo (afinar screeners, redactar mensajes) de los de más calado (captación, verificación y detección de fraude). Insiste en que las alertas de fraude de la IA no son certezas y requieren revisión humana.",
+   "why": "Marco para decidir qué tareas de reclutamiento delegar.",
+   "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/recruiting-research-participants-with-ai/"
+  },
+  {
+   "d": "2026-12-14",
+   "k": "opinion",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "comp": [
+    "b3",
+    "a1",
+    "c3"
+   ],
+   "src": "Hubble",
+   "title": "Participant fraud in AI-moderated studies: how to spot it and prevent it",
+   "sum": "Describe el fraude con bots y participantes falsos en estudios moderados por IA y ofrece una lista de comprobación. Aclara que ninguna señal prueba el fraude por sí sola y que una de las cifras que cita no indica el tamaño de su muestra.",
+   "why": "Un riesgo real del reclutamiento con IA. Fuente de un proveedor.",
+   "u": "https://www.usehubble.io/blog/participant-fraud-ai-moderated-interviews"
+  },
+  {
+   "d": "",
+   "k": "report",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "b3"
+   ],
+   "src": "User Interviews",
+   "title": "The Modern Guide to Research Participant Recruitment",
+   "sum": "Revisa cómo han cambiado el reclutamiento y los retos actuales: bots, credenciales falsas y fraude. Defiende que la IA debe complementar la estrategia y no sustituirla.",
+   "why": "Panorama del reclutamiento en la era del fraude automatizado. Fuente de un proveedor.",
+   "u": "https://userinterviews.com/participant-recruitment-guide"
+  },
+  {
+   "d": "2026-03-12",
+   "k": "case",
+   "tp": [
+    "ops",
+    "met"
+   ],
+   "comp": [
+    "b3",
+    "a2"
+   ],
+   "src": "Rosenverse · Advancing Research 2026",
+   "title": "Participant Recruitment and Management Tools",
+   "sum": "Charla con varias plataformas sobre cribado, programación e incentivos. Destaca el uso de IA para emparejar participantes y detectar fraude, y el papel de ResearchOps como orquestador de datos e IA.",
+   "why": "Mapa de herramientas de reclutamiento y gestión de participantes.",
+   "u": "https://rosenverse.rosenfeldmedia.com/videos/participant-recruitment-and-management-tools"
+  },
+  {
+   "d": "",
+   "k": "product",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "b2",
+    "b1"
+   ],
+   "src": "Looppanel (biblioteca de skills)",
+   "title": "Participant screener builder y Discussion guide generator",
+   "sum": "Skills gratuitas para redactar screeners que marcan qué respuestas califican, descartan o requieren revisión, y guías de conversación a partir de un brief de estudio.",
+   "why": "Ejemplo de skills de research que puedes estudiar o adaptar.",
+   "u": "https://www.looppanel.com/ai-skills/participant-screener-builder"
+  },
+  {
+   "d": "",
+   "k": "case",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "b1",
+    "b2",
+    "a4"
+   ],
+   "src": "GoTo Media",
+   "title": "Rapid UX research with AI support",
+   "sum": "Un equipo usó IA para revisar su guía de entrevista en busca de sesgo de confirmación y la probó con participantes sintéticos antes de las entrevistas reales con personas.",
+   "why": "Flujo realista que usa lo sintético para ensayar, no para decidir.",
+   "u": "https://gotomedia.com/notes/rapid-ux-research-with-ai-support"
+  },
+  {
+   "d": "",
+   "k": "case",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "b1",
+    "b3",
+    "a2"
+   ],
+   "src": "GitLab Handbook",
+   "title": "AI usage in UX at GitLab",
+   "sum": "Documenta cómo el equipo de UX usa IA: planes de estudio, preguntas de encuesta, guías de entrevista, tareas de usabilidad, borradores de correos de reclutamiento y screeners.",
+   "why": "Política interna pública, útil como modelo para tu propio equipo.",
+   "u": "https://handbook.gitlab.com/handbook/product/ux/how-we-work/ai-usage"
+  },
+  {
+   "d": "2025-05-26",
+   "k": "case",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "b1",
+    "b2",
+    "a2"
+   ],
+   "src": "UserTesting (podcast, ep. 172)",
+   "title": "Generative AI in UX research with Alita Kendrick (Google)",
+   "sum": "Una investigadora de Google explica cómo usa IA para generar preguntas de screener, afinar planes y poner a prueba supuestos desde la perspectiva de distintos stakeholders.",
+   "why": "Práctica real de una persona del oficio.",
+   "u": "https://www.usertesting.com/resources/podcast/generative-ai-ux-research"
+  },
+  {
+   "d": "2025-12",
+   "k": "paper",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "comp": [
+    "c1",
+    "c3",
+    "a1",
+    "a3"
+   ],
+   "src": "arXiv 2512.15944 · IBM Research",
+   "title": "The Emerging Use of GenAI for UX Research in Software Development: Challenges and Opportunities",
+   "sum": "Entrevistas con 21 investigadores, product managers y diseñadores. Las personas investigadoras confían poco en los resultados generados y los PM tienden a sobreestimar lo que la IA puede hacer, lo que presiona para acelerar.",
+   "why": "Evidencia sobre la tensión entre roles al introducir IA en el análisis.",
+   "u": "https://arxiv.org/html/2512.15944v1"
+  },
+  {
+   "d": "2025-12",
+   "k": "paper",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "comp": [
+    "c1",
+    "c2",
+    "c3"
+   ],
+   "src": "arXiv 2512.00009 · RAND",
+   "title": "Development and Benchmarking of a Blended Human-AI Qualitative Research Assistant",
+   "sum": "Evalúa un asistente de IA para análisis cualitativo y reporta una fiabilidad de codificación comparable a la humana (kappa de 0,71) cuando los códigos están bien especificados. Incluye análisis de errores.",
+   "why": "Cifras concretas sobre cuándo la codificación con IA es fiable.",
+   "u": "https://arxiv.org/pdf/2512.00009"
+  },
+  {
+   "d": "2025-12",
+   "k": "paper",
+   "tp": [
+    "met",
+    "asist"
+   ],
+   "comp": [
+    "c3",
+    "c1"
+   ],
+   "src": "arXiv 2512.20352",
+   "title": "Multi-LLM Thematic Analysis with Dual Reliability Metrics",
+   "sum": "Propone combinar varios modelos y medir la fiabilidad con kappa de Cohen y similitud semántica para validar el análisis temático asistido por IA, con implementación de código abierto.",
+   "why": "Una forma sistemática de comprobar un análisis hecho con IA.",
+   "u": "https://arxiv.org/pdf/2512.20352"
+  },
+  {
+   "d": "",
+   "k": "paper",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "c3",
+    "c2"
+   ],
+   "src": "PubMed Central",
+   "title": "Comparing GPT-5 and Gemini 2.5 Pro with human qualitative analysis on non-English data",
+   "sum": "Compara dos modelos con un análisis humano en un gran conjunto de datos no ingleses. Señala riesgos de exactitud y alucinación y un posible sesgo anglocéntrico, y concluye que la IA funciona mejor como complemento.",
+   "why": "Relevante si investigas en español u otros idiomas.",
+   "u": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472621/"
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "c4",
+    "a1",
+    "c3"
+   ],
+   "src": "Maze",
+   "title": "Ethics in user research with AI",
+   "sum": "Recomienda ser transparente con las personas participantes sobre el papel de la IA, actualizar el consentimiento para mencionarla, asegurarse de que sus datos no se usan para entrenar modelos y pedir nuevo consentimiento si el uso cambia.",
+   "why": "Lista accionable para tus formularios de consentimiento.",
+   "u": "https://maze.co/collections/ai/ethics-user-research"
+  },
+  {
+   "d": "2026-07-03",
+   "k": "opinion",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "c4"
+   ],
+   "src": "Maze",
+   "title": "A full guide to data privacy regulations in user research: GDPR & more",
+   "sum": "Repasa consentimiento, minimización de datos, almacenamiento seguro y anonimización, y añade qué implica la privacidad cuando se usa IA: proteger los datos sensibles y revisar lo que genera.",
+   "why": "Marco práctico de privacidad bajo el RGPD.",
+   "u": "https://maze.co/collections/user-research/data-privacy-compliance/"
+  },
+  {
+   "d": "",
+   "k": "report",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "c4",
+    "a5"
+   ],
+   "src": "Rally UXR (ebook)",
+   "title": "Research ethics and privacy in the age of AI",
+   "sum": "Marco de evaluación para investigación aumentada con IA. Advierte de que las herramientas de investigación pueden añadir funciones de IA o nuevos subprocesadores después de la compra, y del riesgo de que el personal pegue datos de participantes en cuentas personales de IA.",
+   "why": "Preguntas útiles para pedir a IT antes de elegir herramientas. Fuente de un proveedor.",
+   "u": "https://resources.rallyuxr.com/hubfs/Ebooks/Research%20Ethics%20%26%20Privacy%20in%20the%20Age%20of%20AI.pdf"
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "c4"
+   ],
+   "src": "Nielsen Norman Group",
+   "title": "Privacy and security in user research",
+   "sum": "Seis buenas prácticas para proteger los datos de participantes antes, durante y después de un estudio, integradas en los cinco pasos del proceso y ligadas a ResearchOps.",
+   "why": "La base sobre la que añadir las reglas específicas de IA.",
+   "u": "https://www.nngroup.com/articles/privacy-and-security/"
+  },
+  {
+   "d": "2026-09-17",
+   "k": "report",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "d1",
+    "d3",
+    "a4"
+   ],
+   "src": "Lyssna (guía)",
+   "title": "Reporting and decision-making with AI",
+   "sum": "Cita una encuesta a 100 investigadores en la que el mayor reto es que los stakeholders traten lo generado por IA como investigación (34 %). Defiende que la IA redacte la capa de comunicación y una persona decida qué significa cada hallazgo.",
+   "why": "Cifras y criterio para comunicar hallazgos. Fuente de un proveedor.",
+   "u": "https://www.lyssna.com/guides/ai-in-user-research-guide/reporting-and-decision-making-with-ai/"
+  },
+  {
+   "d": "2026-06-19",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "d1",
+    "d3"
+   ],
+   "src": "Survicate",
+   "title": "Why UX research reports are failing you and what to do about it",
+   "sum": "Sostiene que los informes con estructura de artículo académico ya no funcionan para equipos con stakeholders muy distintos. Propone hallazgos sueltos, claros y con su fuente.",
+   "why": "Argumento para rediseñar tus entregables.",
+   "u": "https://survicate.com/blog/traditional-ux-research-reports-are-failing/"
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "d1",
+    "d3"
+   ],
+   "src": "User Interviews",
+   "title": "Rethinking research reporting: a 5-step guide",
+   "sum": "Plantea el informe como una acción y no como un documento: auditar el proceso actual, priorizar recomendaciones y adaptar las salidas a quien las consume, que a menudo solo necesita los resultados.",
+   "why": "Pasos concretos para entregables más ligeros.",
+   "u": "https://www.userinterviews.com/blog/rethinking-research-reporting-a-5-step-guide"
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "d2",
+    "d1"
+   ],
+   "src": "User Interviews",
+   "title": "UX research visual storytelling: AI-generated comics for reports",
+   "sum": "Sugiere usar herramientas de imagen con IA para convertir hallazgos en cómics y alargar la vida útil de los resultados y la implicación de los stakeholders.",
+   "why": "Idea creativa de visualización. Evalúa si encaja con tu cultura.",
+   "u": "https://www.userinterviews.com/blog/ux-research-visual-storytelling-reports"
+  },
+  {
+   "d": "2025-07",
+   "k": "opinion",
+   "tp": [
+    "ops",
+    "met"
+   ],
+   "comp": [
+    "d3",
+    "d1"
+   ],
+   "src": "Smashing Magazine",
+   "title": "Turning user research into real organizational change",
+   "sum": "Explica por qué buena investigación no cambia nada si se entrega en documentos densos y propone conectar los resultados con los KPI de cada audiencia, hacer revisiones periódicas y presentaciones interactivas.",
+   "why": "Útil para diseñar el proceso democrático que buscas.",
+   "u": "https://smashingmagazine.com/2025/07/turning-user-research-into-organizational-change/"
+  },
+  {
+   "d": "",
+   "k": "product",
+   "tp": [
+    "met",
+    "ops"
+   ],
+   "comp": [
+    "a2",
+    "c1",
+    "d2"
+   ],
+   "src": "Great Question",
+   "title": "The AI research toolkit: skills, prompts and workflows",
+   "sum": "Colección de skills, prompts y flujos para investigación con IA, además de una serie de guías sobre el uso de la IA en UX research.",
+   "why": "Material para reutilizar en el equipo.",
+   "u": "https://greatquestion.co/resources/ai-research-toolkit"
+  },
+  {
+   "d": "",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "comp": [
+    "a2",
+    "a3"
+   ],
+   "src": "DesignRush",
+   "title": "How to use AI for UX research across the workflow",
+   "sum": "Recorre planificación, reclutamiento, entrevistas, transcripción, síntesis e informes con una premisa: ahorrar tiempo sin que la velocidad produzca evidencia superficial y con rastro de dónde sale cada dato.",
+   "why": "Visión de proceso completo, aunque es una fuente de menor autoridad.",
+   "u": "https://www.designrush.com/trends/how-to-use-ai-for-user-experience-research"
+  }
+ ],
+ "sources": [
+  {
+   "n": "Nielsen Norman Group",
+   "p": "Artículos y cursos sobre IA aplicada a la investigación.",
+   "u": "https://www.nngroup.com/"
+  },
+  {
+   "n": "Maze",
+   "p": "Informes anuales y guías sobre research y democratización.",
+   "u": "https://maze.co/blog/"
+  },
+  {
+   "n": "User Interviews",
+   "p": "Informes del sector y guías de moderación con IA.",
+   "u": "https://www.userinterviews.com/"
+  },
+  {
+   "n": "Rosenfeld Media · Advancing Research",
+   "p": "Comunidad y talleres de ResearchOps y research con IA.",
+   "u": "https://rosenfeldmedia.com/advancing-research/"
+  },
+  {
+   "n": "UX Collective",
+   "p": "Análisis de la comunidad sobre IA y equipos de producto.",
+   "u": "https://uxdesign.cc/"
+  },
+  {
+   "n": "Smashing Magazine",
+   "p": "Artículos de práctica sobre UX con perspectiva crítica.",
+   "u": "https://smashingmagazine.com/"
+  },
+  {
+   "n": "arXiv · cs.HC",
+   "p": "Preprints de interacción persona-ordenador. Filtra por «LLM» y «user study».",
+   "u": "https://arxiv.org/list/cs.HC/recent"
+  },
+  {
+   "n": "Proceedings de CHI",
+   "p": "El congreso de referencia en HCI, con papers sobre agentes y simulación.",
+   "u": "https://dl.acm.org/conference/chi"
+  },
+  {
+   "n": "Designer Fund y Figma",
+   "p": "Informes anuales sobre cómo la IA cambia los roles de diseño.",
+   "u": "https://designerfund.com/blog/"
+  },
+  {
+   "n": "The ResearchOps Review",
+   "p": "Retrospectivas de ReOps. Apareció citada, no la revisé a fondo.",
+   "u": "https://www.google.com/search?q=The+ResearchOps+Review"
+  }
+ ],
+ "reads": [
+  {
+   "n": "Accelerating Research with AI (curso)",
+   "p": "Curso en directo de NN/g sobre qué herramientas de IA aceleran la investigación sin perder calidad.",
+   "u": "https://www.nngroup.com/courses/research-with-ai/"
+  },
+  {
+   "n": "Just Enough Research · Erika Hall",
+   "p": "Fundamentos de investigación pensados para equipos que no son de research."
+  },
+  {
+   "n": "Interviewing Users · Steve Portigal",
+   "p": "El oficio de la entrevista. Útil para juzgar lo que una IA moderadora hace bien o mal."
+  },
+  {
+   "n": "Continuous Discovery Habits · Teresa Torres",
+   "p": "Descubrimiento continuo, una base para integrar research en el ciclo del equipo."
+  },
+  {
+   "n": "Research That Scales · Kate Towsey",
+   "p": "Manual de ResearchOps: cómo montar y escalar la investigación en una organización."
+  },
+  {
+   "n": "The Mom Test · Rob Fitzpatrick",
+   "p": "Cómo preguntar bien. Muy compartible con perfiles no investigadores."
+  }
+ ]
+}
