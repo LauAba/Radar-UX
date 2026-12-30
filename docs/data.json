@@ -1,0 +1,452 @@
+{
+ "generated": "2026-12-30T12:26:22+00:00",
+ "week": "2026-W53",
+ "mode": "heuristic",
+ "articles": [
+  {
+   "id": "9ecde6e82e24",
+   "u": "https://medium.com/@demet.okyar/a-translucent-blue-question-mark-opens-into-branching-coral-and-ivory-ribbons-against-a-dark-blue-fb1367e68e46",
+   "title": "Better Questions, Better Products: What User Interviews Can and Cannot Tell Us",
+   "src": "Medium · ux-research",
+   "platform": "Medium",
+   "d": "2026-12-30",
+   "k": "opinion",
+   "tp": [
+    "asist"
+   ],
+   "sum": "Extracto original: The quality of a design decision often depends on the quality of the questions that came before it. Continue reading on Medium »…",
+   "why": "Encaja con: Investigación con usuarios asistida por IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": [
+    "a4"
+   ]
+  },
+  {
+   "id": "d873631a3739",
+   "u": "https://uxdesign.cc/i-wrote-my-own-ai-syllabus-heres-what-the-second-half-taught-me-a07173be3b2d",
+   "title": "I wrote my own AI syllabus. Here’s what the second half taught me.",
+   "src": "UX Collective",
+   "platform": "Medium",
+   "d": "2026-12-29",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "sum": "Extracto original: Two live AI demos, evals, and new respect for every teacher who ever planned a lesson for me When my last article went up in late October, I was three weeks into an AI learning plan that I planned to finish by Nov 22 so I could get my job applications out the…",
+   "why": "Encaja con: Nuevas metodologías y skills/agentes para mejorar procesos de research.",
+   "score": 55,
+   "s": {
+    "rel": 70,
+    "aut": 80,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [
+    "mcp and skills for research"
+   ],
+   "comp": []
+  },
+  {
+   "id": "f720107e6b4a",
+   "u": "https://ashmitanambiar.medium.com/designing-for-ai-a-starter-guide-for-designers-a4fe1a93febc",
+   "title": "Designing for AI: A starter guide for designers",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-29",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: Why this guide? Continue reading on Medium »…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 49,
+   "s": {
+    "rel": 70,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "1537402777c8",
+   "u": "https://medium.com/@rasansmn/why-perfect-designs-fail-to-win-humans-ad8007a69fab",
+   "title": "Why Perfect Designs Fail to Win Humans",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-29",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: AI is not strongly opinionated. It tends to seek a healthy and perfect balance in designs and playing it safe rather than taking creative… Continue reading on Medium »…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "3d0dcc7462d9",
+   "u": "https://medium.com/@articos/chatgpt-prompts-for-user-research-14-tested-on-chatgpt-and-claude-0d26b379c0af",
+   "title": "ChatGPT Prompts for User Research: 14 Tested on ChatGPT and Claude",
+   "src": "Medium · user-research",
+   "platform": "Medium",
+   "d": "2026-12-28",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "sum": "Extracto original: Everything needed to publish on Medium. Part 1 is the settings and image details. Part 2 is the article, ready to select and paste into a… Continue reading on Medium »…",
+   "why": "Encaja con: Nuevas metodologías y skills/agentes para mejorar procesos de research.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "acd3f610f783",
+   "u": "https://uxdesign.cc/the-danger-of-delegating-ux-research-synthesis-to-ai-d743f4f0b51e",
+   "title": "The danger of delegating UX research synthesis to AI",
+   "src": "UX Collective",
+   "platform": "Medium",
+   "d": "2026-12-27",
+   "k": "opinion",
+   "tp": [
+    "asist"
+   ],
+   "sum": "Extracto original: Why even factually accurate AI-generated summaries can mislead product teams, and how to safeguard the reasoning behind their decisions. A coherent synthesis can conceal the complexity of the evidence from which it was constructed. (Photo: AI-generated illustr…",
+   "why": "Encaja con: Investigación con usuarios asistida por IA.",
+   "score": 46,
+   "s": {
+    "rel": 50,
+    "aut": 80,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "f24585928c01",
+   "u": "https://uxdesign.cc/human-led-is-a-losing-brand-85f27e10cbf8",
+   "title": "Human-led is a losing brand",
+   "src": "UX Collective",
+   "platform": "Medium",
+   "d": "2026-12-25",
+   "k": "opinion",
+   "tp": [
+    "dis",
+    "met"
+   ],
+   "sum": "Extracto original: The tool gets you the competent version. The hour that makes it good is the part nobody can download. Your clients are building their own prototypes now. Make them good, or get out of the way. An inevitable question from a client finally came up recently. My c…",
+   "why": "Encaja con: Diseño de producto con IA; Nuevas metodologías y skills/agentes para mejorar procesos de research.",
+   "score": 55,
+   "s": {
+    "rel": 70,
+    "aut": 80,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "9f1c084036b2",
+   "u": "https://uxdesign.cc/a-product-managers-24-reflections-on-2026-7f9a01c1eadd",
+   "title": "A product manager’s 24 reflections on 2026",
+   "src": "UX Collective",
+   "platform": "Medium",
+   "d": "2026-12-25",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: and why I had to learn to trust my stupid meat brain 2026 — harness engineering, spec driven development, persistence, agentic misalignment, connectors, swarms, recursive self improvement, AGI, oh my! And all of it landing as I was also going through some big…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 46,
+   "s": {
+    "rel": 50,
+    "aut": 80,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [
+    "agentic research"
+   ],
+   "comp": []
+  },
+  {
+   "id": "981524b1e62f",
+   "u": "https://medium.com/@kushagraswami/figma-to-code-is-a-communication-problem-19df3d39d4ea",
+   "title": "Figma to Code Is a Communication Problem",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-25",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: How our AI product design team at POP narrowed the gap between what we designed and what engineers received. Continue reading on Medium »…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "7f458166b732",
+   "u": "https://blog.stackademic.com/can-ai-make-good-designs-from-raw-user-data-017f0ee8eaed",
+   "title": "Can AI Make Good Designs from Raw User Data?",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-24",
+   "k": "opinion",
+   "tp": [
+    "asist",
+    "dis"
+   ],
+   "sum": "Extracto original: Designs did better when the AI was fed synthesised findings instead of raw comments. Continue reading on Stackademic »…",
+   "why": "Encaja con: Investigación con usuarios asistida por IA; Diseño de producto con IA.",
+   "score": 58,
+   "s": {
+    "rel": 90,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": [
+    "c1"
+   ]
+  },
+  {
+   "id": "1a02b4133313",
+   "u": "https://medium.com/generative-design-course/prairie-dog-ai-7fa27cc12196",
+   "title": "Prairie Dog AI",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-24",
+   "k": "opinion",
+   "tp": [
+    "dis",
+    "met"
+   ],
+   "sum": "Extracto original: From Annotated Sketches to Editable Layouts in Modular Use of Grasshopper and Agentic Workflow Continue reading on Generative Design Course »…",
+   "why": "Encaja con: Diseño de producto con IA; Nuevas metodologías y skills/agentes para mejorar procesos de research.",
+   "score": 49,
+   "s": {
+    "rel": 70,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [
+    "agentic research"
+   ],
+   "comp": []
+  },
+  {
+   "id": "b7ba591062f7",
+   "u": "https://medium.com/illumination/how-openais-operator-asks-before-it-acts-designing-stop-signs-for-ai-agents-6836d6deaff4",
+   "title": "How OpenAI’s Operator Asks Before It Acts: Designing Stop Signs for AI Agents",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-24",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: OpenAI built its browser agent to hand control back at logins and ask before big actions. That “pause and ask” pattern is the most… Continue reading on ILLUMINATION »…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "5c6eb5b97935",
+   "u": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own",
+   "title": "Designing AI Recommendations Users Can Own",
+   "src": "Smashing Magazine",
+   "platform": "Web",
+   "d": "2026-12-22",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: AI recommendations work best when the interface gives people what they need to make informed decisions and take ownership of their next steps. This article introduces a five-question diagnostic that helps UX practitioners design decision support around evidenc…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 44,
+   "s": {
+    "rel": 50,
+    "aut": 70,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": [
+    "d1"
+   ]
+  },
+  {
+   "id": "fe887a4a3e21",
+   "u": "https://medium.com/@dearpermatasari18/dari-brd-ke-figma-dalam-hitungan-menit-cara-saya-memanfaatkan-ai-figma-connector-untuk-810fb7f683ba",
+   "title": "Dari BRD ke Figma dalam Hitungan Menit: Cara Saya Memanfaatkan AI & Figma Connector untuk…",
+   "src": "Medium · ai-design",
+   "platform": "Medium",
+   "d": "2026-12-22",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: Studi kasus membangun user flow fitur perbankan end-to-end langsung dari dokumen kebutuhan bisnis menggunakan Design System yang sudah ada Continue reading on Medium »…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": [
+    "a2"
+   ]
+  }
+ ],
+ "history": {
+  "2026-W53": {
+   "mcp and skills for research": 1,
+   "agentic research": 2
+  }
+ },
+ "trends": {
+  "baseline": true,
+  "new": [],
+  "rising": [],
+  "series": {},
+  "weeks": [
+   "2026-W46",
+   "2026-W47",
+   "2026-W48",
+   "2026-W49",
+   "2026-W50",
+   "2026-W51",
+   "2026-W52",
+   "2026-W53"
+  ]
+ },
+ "runs": [
+  {
+   "week": "2026-W53",
+   "at": "2026-12-30T12:26:22+00:00",
+   "candidates": 26,
+   "kept": 14,
+   "discarded": 12,
+   "failed_feeds": 0
+  }
+ ],
+ "failed": []
+}
