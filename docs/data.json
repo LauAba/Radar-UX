@@ -1,8 +1,36 @@
 {
- "generated": "2026-12-30T12:26:22+00:00",
+ "generated": "2026-12-30T16:03:51+00:00",
  "week": "2026-W53",
  "mode": "heuristic",
  "articles": [
+  {
+   "id": "80f183abfbd6",
+   "u": "https://medium.com/@victoryocco/stop-asking-users-how-they-use-ai-ask-to-see-their-abandoned-chats-6cd84b7abacb",
+   "title": "Stop Asking Users How They Use AI. Ask to See Their Abandoned Chats.",
+   "src": "Medium · ux-research",
+   "platform": "Medium",
+   "d": "2026-12-30",
+   "k": "opinion",
+   "tp": [
+    "asist"
+   ],
+   "sum": "Extracto original: If you want to watch a UX research interview turn into polite fiction, ask a participant: \"So, how do you use AI in your day-to-day work?\" Continue reading on Medium »…",
+   "why": "Encaja con: Investigación con usuarios asistida por IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
   {
    "id": "9ecde6e82e24",
    "u": "https://medium.com/@demet.okyar/a-translucent-blue-question-mark-opens-into-branching-coral-and-ivory-ribbons-against-a-dark-blue-fb1367e68e46",
@@ -446,7 +474,21 @@
    "kept": 14,
    "discarded": 12,
    "failed_feeds": 0
+  },
+  {
+   "week": "2026-W53",
+   "at": "2026-12-30T16:03:51+00:00",
+   "candidates": 12,
+   "kept": 1,
+   "discarded": 11,
+   "failed_feeds": 5
   }
  ],
- "failed": []
+ "failed": [
+  "90% Confident (April Yang): <unknown>:2:1326: not well-formed (invalid token)",
+  "Innovation & Strategy Lab (Barbara Poblocka): <unknown>:2:1326: not well-formed (invalid token)",
+  "UX + AI (Ileana): <unknown>:2:1326: not well-formed (invalid token)",
+  "Agentic UX & Conversation Design (Dr. Carmen Martinez): <unknown>:2:1326: not well-formed (invalid token)",
+  "Design Better: <unknown>:2:12691: not well-formed (invalid token)"
+ ]
 }
