@@ -1,8 +1,124 @@
 {
- "generated": "2026-12-30T16:03:51+00:00",
+ "generated": "2027-01-01T06:54:58+00:00",
  "week": "2026-W53",
  "mode": "heuristic",
  "articles": [
+  {
+   "id": "a0d3fd1bbd29",
+   "u": "https://medium.com/@founderjourneynotes/how-to-find-people-to-interview-for-customer-discovery-when-you-know-nobody-2027-ca621c650d3e",
+   "title": "How to Find People to Interview for Customer Discovery When You Know Nobody (2027)",
+   "src": "Medium · user-research",
+   "platform": "Medium",
+   "d": "2027-01-01",
+   "k": "opinion",
+   "tp": [
+    "asist"
+   ],
+   "sum": "Extracto original: TL;DR: Describe one narrow kind of person, including when the problem last happened to them. Look for about three through introductions… Continue reading on Medium »…",
+   "why": "Encaja con: Investigación con usuarios asistida por IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "33fb29f3ff0c",
+   "u": "https://uxdesign.cc/nobody-knows-anything-8e92c9f86b5d",
+   "title": "Nobody knows anything",
+   "src": "UX Collective",
+   "platform": "Medium",
+   "d": "2026-12-31",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "sum": "Extracto original: Every forecast came with total confidence. The confidence was the only consistent part. It takes some skill to get AI predictions wrong in every direction, but 2026 saw forecasts fail, writing flattened into a collective homogeneous voice, and the machines dit…",
+   "why": "Encaja con: Nuevas metodologías y skills/agentes para mejorar procesos de research.",
+   "score": 46,
+   "s": {
+    "rel": 50,
+    "aut": 80,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [
+    "mcp and skills for research"
+   ],
+   "comp": [
+    "a4"
+   ]
+  },
+  {
+   "id": "2e860ead18ea",
+   "u": "https://kunaluxui.medium.com/a-folder-full-of-screenshots-is-not-a-competitive-analysis-f343d692a56c",
+   "title": "A Folder Full of Screenshots Is Not a Competitive Analysis",
+   "src": "Medium · ux-research",
+   "platform": "Medium",
+   "d": "2026-12-31",
+   "k": "opinion",
+   "tp": [
+    "dis"
+   ],
+   "sum": "Extracto original: How product designers can use AI to move beyond interface inspiration and understand what competing products actually teach us about… Continue reading on Medium »…",
+   "why": "Encaja con: Diseño de producto con IA.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
+  {
+   "id": "9ba1fb07d0fd",
+   "u": "https://medium.com/@uidesign0005/your-study-said-it-was-95-done-it-had-found-25-d435bffbe9cc",
+   "title": "Your study said it was 95% done. It had found 25%.",
+   "src": "Medium · ux-research",
+   "platform": "Medium",
+   "d": "2026-12-31",
+   "k": "opinion",
+   "tp": [
+    "met"
+   ],
+   "sum": "Extracto original: A testbed with sixty planted defects shows that a flattening discovery curve measures your method, not your product. Continue reading on Medium »…",
+   "why": "Encaja con: Nuevas metodologías y skills/agentes para mejorar procesos de research.",
+   "score": 40,
+   "s": {
+    "rel": 50,
+    "aut": 50,
+    "eco": 0,
+    "nov": 50
+   },
+   "hn": {
+    "p": 0,
+    "c": 0
+   },
+   "week": "2026-W53",
+   "concepts": [],
+   "comp": []
+  },
   {
    "id": "80f183abfbd6",
    "u": "https://medium.com/@victoryocco/stop-asking-users-how-they-use-ai-ask-to-see-their-abandoned-chats-6cd84b7abacb",
@@ -446,7 +562,7 @@
  ],
  "history": {
   "2026-W53": {
-   "mcp and skills for research": 1,
+   "mcp and skills for research": 2,
    "agentic research": 2
   }
  },
@@ -482,6 +598,14 @@
    "kept": 1,
    "discarded": 11,
    "failed_feeds": 5
+  },
+  {
+   "week": "2026-W53",
+   "at": "2027-01-01T06:54:58+00:00",
+   "candidates": 18,
+   "kept": 4,
+   "discarded": 14,
+   "failed_feeds": 5
   }
  ],
  "failed": [
@@ -489,6 +613,6 @@
   "Innovation & Strategy Lab (Barbara Poblocka): <unknown>:2:1326: not well-formed (invalid token)",
   "UX + AI (Ileana): <unknown>:2:1326: not well-formed (invalid token)",
   "Agentic UX & Conversation Design (Dr. Carmen Martinez): <unknown>:2:1326: not well-formed (invalid token)",
-  "Design Better: <unknown>:2:12691: not well-formed (invalid token)"
+  "Design Better: <unknown>:2:12695: not well-formed (invalid token)"
  ]
 }
